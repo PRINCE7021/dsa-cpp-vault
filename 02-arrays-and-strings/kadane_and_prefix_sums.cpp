@@ -6,11 +6,36 @@
 
 /**
  * Core Array Paradigms:
- * 1. 2D Prefix Sums: Build O(R*C), Query O(1)
- * 2. Kadane's Algorithm (supports all-negative arrays): Time O(N), Space O(1)
- * 3. Dutch National Flag (3-way partitioning): Time O(N), Space O(1)
- * 4. Boyer-Moore Majority Vote (> N/2 with verification): Time O(N), Space O(1)
+ * 1. 1D Prefix Sum & Difference Array (O(1) range add + O(1) range sum): Build O(N), Query O(1)
+ * 2. 2D Prefix Sums: Build O(R*C), Query O(1)
+ * 3. Kadane's Algorithm (supports all-negative arrays): Time O(N), Space O(1)
+ * 4. Dutch National Flag (3-way partitioning): Time O(N), Space O(1)
+ * 5. Boyer-Moore Majority Vote (> N/2 with verification): Time O(N), Space O(1)
  */
+
+struct DifferenceArray {
+    int n_;
+    std::vector<long long> diff_;
+
+    explicit DifferenceArray(int n) : n_(n), diff_(n + 1, 0) {}
+
+    // Adds `val` to every index in [l, r] inclusive in O(1)
+    void rangeAdd(int l, int r, long long val) {
+        if (l < 0 || r >= n_ || l > r) return;
+        diff_[l] += val;
+        diff_[r + 1] -= val;
+    }
+
+    std::vector<long long> build() const {
+        std::vector<long long> res(n_, 0);
+        long long running = 0;
+        for (int i = 0; i < n_; ++i) {
+            running += diff_[i];
+            res[i] = running;
+        }
+        return res;
+    }
+};
 
 struct PrefixSum2D {
     std::vector<std::vector<long long>> pref;
@@ -70,6 +95,11 @@ int majorityElement(const std::vector<int>& nums) {
 }
 
 int main() {
+    DifferenceArray da(5);
+    da.rangeAdd(1, 3, 10);
+    da.rangeAdd(2, 4, 5);
+    assert((da.build() == std::vector<long long>{0, 10, 15, 15, 5}));
+
     PrefixSum2D ps({{1, 2, 3}, {4, 5, 6}, {7, 8, 9}});
     assert(ps.query(1, 1, 2, 2) == 5 + 6 + 8 + 9);
 

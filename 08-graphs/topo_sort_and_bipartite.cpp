@@ -76,6 +76,33 @@ std::vector<int> topoSortKahn(int n, const std::vector<std::vector<int>>& adj) {
     return (static_cast<int>(order.size()) == n) ? order : std::vector<int>{};
 }
 
+void topoDfsHelper(int u, const std::vector<std::vector<int>>& adj,
+                   std::vector<bool>& vis, std::vector<int>& order) {
+    vis[u] = true;
+    for (int v : adj[u]) {
+        if (!vis[v]) topoDfsHelper(v, adj, vis, order);
+    }
+    order.push_back(u);
+}
+
+std::vector<int> topoSortDFS(int n, const std::vector<std::vector<int>>& adj) {
+    std::vector<bool> vis(n, false);
+    std::vector<int> order;
+    for (int i = 0; i < n; ++i) {
+        if (!vis[i]) topoDfsHelper(i, adj, vis, order);
+    }
+    std::reverse(order.begin(), order.end());
+    return order;
+}
+
+std::vector<std::vector<int>> toAdjMatrix(int n, const std::vector<std::vector<int>>& adj) {
+    std::vector<std::vector<int>> mat(n, std::vector<int>(n, 0));
+    for (int u = 0; u < n; ++u) {
+        for (int v : adj[u]) mat[u][v] = 1;
+    }
+    return mat;
+}
+
 int main() {
     std::vector<std::vector<int>> bip = {{1, 3}, {0, 2}, {1, 3}, {0, 2}};
     assert(isBipartite(4, bip));
@@ -90,6 +117,12 @@ int main() {
     assert(!hasCycleDirectedDfs(0, dag, state));
     auto order = topoSortKahn(4, dag);
     assert(order.size() == 4 && order.front() == 0 && order.back() == 3);
+
+    auto dfsOrder = topoSortDFS(4, dag);
+    assert(dfsOrder.size() == 4 && dfsOrder.front() == 0 && dfsOrder.back() == 3);
+
+    auto mat = toAdjMatrix(4, dag);
+    assert(mat[0][1] == 1 && mat[1][3] == 1 && mat[3][0] == 0);
 
     std::cout << "topo_sort_and_bipartite tests passed.\n";
     return 0;

@@ -4,7 +4,7 @@ Thank you for helping make **DSA C++ Vault** a clearer, faster, and more reliabl
 
 ## How You Can Contribute
 
-- **Add runnable solutions** under the numbered topic folders (`01-cpp-stl/`, `02-arrays-and-strings/`, `03-searching-and-sorting/`, `04-recursion-and-backtracking/`, `05-linked-lists-stacks-queues/`, `06-trees-and-heaps/`, `07-advanced-data-structures/`, `08-graphs/`, `09-dynamic-programming/`).
+- **Add runnable solutions** under the numbered topic folders (`01-cpp-stl-and-bits/`, `02-arrays-and-strings/`, `03-searching-and-sorting/`, `04-recursion-backtracking-math/`, `05-linked-lists-stacks-queues/`, `06-trees-and-heaps/`, `07-advanced-data-structures/`, `08-graphs/`, `09-dynamic-programming/`).
 - **Improve `README.md` or `ROADMAP.md`** with clearer intuition, edge-case warnings, or complexity explanations.
 - **Report bugs or typos** by opening an Issue with steps or failing test cases.
 

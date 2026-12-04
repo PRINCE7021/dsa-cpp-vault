@@ -148,6 +148,69 @@ public:
     }
 };
 
+// Doubly Linked List with sentinel head/tail for O(1) ends & arbitrary node removal
+class DoublyLinkedList {
+    struct DNode {
+        int val;
+        DNode *prev, *next;
+        explicit DNode(int v) : val(v), prev(nullptr), next(nullptr) {}
+    };
+    DNode *head_, *tail_;
+
+public:
+    DoublyLinkedList() {
+        head_ = new DNode(0);
+        tail_ = new DNode(0);
+        head_->next = tail_;
+        tail_->prev = head_;
+    }
+    ~DoublyLinkedList() {
+        DNode* cur = head_;
+        while (cur) { DNode* nxt = cur->next; delete cur; cur = nxt; }
+    }
+    DNode* pushBack(int val) {
+        DNode* node = new DNode(val);
+        node->prev = tail_->prev;
+        node->next = tail_;
+        tail_->prev->next = node;
+        tail_->prev = node;
+        return node;
+    }
+    void remove(DNode* node) {
+        if (!node || node == head_ || node == tail_) return;
+        node->prev->next = node->next;
+        node->next->prev = node->prev;
+        delete node;
+    }
+    int front() const { return head_->next == tail_ ? -1 : head_->next->val; }
+};
+
+// Circular Linked List: tail->next points back to head
+int josephusCircular(int n, int k) {
+    if (n <= 0) return -1;
+    ListNode* head = new ListNode(1);
+    ListNode* prev = head;
+    for (int i = 2; i <= n; ++i) {
+        prev->next = new ListNode(i);
+        prev = prev->next;
+    }
+    prev->next = head; // close the circle
+    ListNode* cur = head;
+    while (cur->next != cur) {
+        for (int step = 1; step < k; ++step) {
+            prev = cur;
+            cur = cur->next;
+        }
+        prev->next = cur->next;
+        ListNode* del = cur;
+        cur = cur->next;
+        delete del;
+    }
+    int survivor = cur->val;
+    delete cur;
+    return survivor;
+}
+
 int main() {
     ListNode n1(4), n2(2), n3(1), n4(3);
     n1.next = &n2; n2.next = &n3; n3.next = &n4;
@@ -161,6 +224,15 @@ int main() {
     ListNode c1(1), c2(2), c3(3);
     c1.next = &c2; c2.next = &c3; c3.next = &c2;
     assert(detectCycle(&c1) == &c2);
+
+    DoublyLinkedList dll;
+    auto* d1 = dll.pushBack(10);
+    dll.pushBack(20);
+    assert(dll.front() == 10);
+    dll.remove(d1);
+    assert(dll.front() == 20);
+
+    assert(josephusCircular(5, 2) == 3);
 
     LRUCache lru(2);
     lru.put(1, 10);

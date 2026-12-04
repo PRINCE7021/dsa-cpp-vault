@@ -7,11 +7,11 @@
 [![C++ Build](https://img.shields.io/github/actions/workflow/status/PRINCE7021/dsa-cpp-vault/cpp-build.yml?branch=main&style=for-the-badge&label=C%2B%2B%20Build)](https://github.com/PRINCE7021/dsa-cpp-vault/actions/workflows/cpp-build.yml)
 [![C++17/20](https://img.shields.io/badge/C%2B%2B-17%20%2F%2020-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](https://en.cppreference.com/w/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](./LICENSE)
-[![Modules](https://img.shields.io/badge/Modules-10%20Comprehensive-success?style=for-the-badge)](#table-of-contents)
+[![Modules](https://img.shields.io/badge/Modules-9%20Comprehensive-success?style=for-the-badge)](#table-of-contents)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg?style=for-the-badge)](#how-to-contribute--star)
 [![GitHub Stars](https://img.shields.io/github/stars/PRINCE7021/dsa-cpp-vault?style=for-the-badge&color=gold)](https://github.com/PRINCE7021/dsa-cpp-vault/stargazers)
 
-*Curated by **Prince Singh** ([`PRINCE7021`](https://github.com/PRINCE7021)) · Repository: [`dsa-cpp-vault`](https://github.com/PRINCE7021/dsa-cpp-vault)*
+*Curated by **Prince Singh** ([`PRINCE7021`](https://github.com/PRINCE7021)) · Battle-tested C++17/20 DSA Notes & Runnable Vault*
 
 </div>
 
@@ -19,7 +19,7 @@
 
 ## 1-Minute Quick Start
 
-Clone the vault and compile any `.cpp` solution or the starter template locally with C++20:
+Clone the vault and compile any `.cpp` implementation or starter template locally with C++20:
 
 ```bash
 git clone https://github.com/PRINCE7021/dsa-cpp-vault.git
@@ -27,30 +27,30 @@ cd dsa-cpp-vault
 g++ -std=c++20 -O2 -Wall -Wextra 02-arrays-and-strings/sliding_window.cpp -o main && ./main
 ```
 
-- **30-Day Interview Sprint:** Focus on **Modules 1, 3, 5, 6, and 9**, then solve problems `#1–#4` of each pattern in the **[100-Problem Mastery Roadmap](./ROADMAP.md)**.
-- **60-Day Full Mastery / CP Prep:** Complete all **10 Modules**, use [`templates/cp_template.cpp`](./templates/cp_template.cpp) for timed contests, and check off all 100 problems in [`ROADMAP.md`](./ROADMAP.md).
-- **Portability Note:** Examples use standard C++17/20 headers (`<iostream>`, `<vector>`, `<algorithm>`, etc.) so every snippet compiles cleanly across **GCC, Clang (macOS), and MSVC**.
+- **30-Day Interview Sprint:** Master **Modules 1, 2, 3, 5, 6, and 9**, then solve problems `#1–#4` of each pattern in the **[100-Problem Mastery Roadmap](./ROADMAP.md)**.
+- **60-Day Full Mastery / CP Prep:** Complete all **9 Modules**, use [`templates/cp_template.cpp`](./templates/cp_template.cpp) for timed contests, and check off all 100 problems in [`ROADMAP.md`](./ROADMAP.md).
+- **Portability Note:** Every code snippet uses explicit standard C++17/20 headers (`<iostream>`, `<vector>`, `<algorithm>`, etc.) so files compile cleanly on **GCC, Clang (macOS), and MSVC** without relying on non-standard `<bits/stdc++.h>`.
 
 ---
 
 ## Repository Structure & Folder Index
 
-Browse both the single-page reference below and standalone, CI-verified runnable C++20 files (`int main()` + assertions) by module:
+Browse both the single-page reference below and standalone, CI-verified runnable C++20 files (`int main()` + edge-case assertions) by module:
 
 | Folder / File | Module Coverage | Runnable C++20 Implementations |
 | :--- | :--- | :--- |
-| [`01-cpp-stl/`](./01-cpp-stl) | Modules 1–2 | `stl_and_comparators.cpp`, `bit_manipulation.cpp` |
-| [`02-arrays-and-strings/`](./02-arrays-and-strings) | Module 3 | `sliding_window.cpp`, `two_pointers.cpp`, `kadane_and_prefix_sums.cpp`, `string_matching.cpp` |
+| [`01-cpp-stl-and-bits/`](./01-cpp-stl-and-bits) | Module 1 | `stl_and_comparators.cpp`, `stl_benchmarks_and_memory.cpp`, `bit_manipulation.cpp` |
+| [`02-arrays-and-strings/`](./02-arrays-and-strings) | Module 2 | `sliding_window.cpp`, `two_pointers.cpp`, `kadane_and_prefix_sums.cpp`, `string_matching.cpp` |
 | [`03-searching-and-sorting/`](./03-searching-and-sorting) | Module 3 | `binary_search.cpp`, `binary_search_on_answer.cpp`, `sorting_algorithms.cpp` |
-| [`04-recursion-and-backtracking/`](./04-recursion-and-backtracking) | Module 4 | `backtracking_patterns.cpp`, `number_theory.cpp` |
-| [`05-linked-lists-stacks-queues/`](./05-linked-lists-stacks-queues) | Module 5 | `linked_list_and_lru.cpp`, `monotonic_stack_queue.cpp` |
+| [`04-recursion-backtracking-math/`](./04-recursion-backtracking-math) | Module 4 | `backtracking_patterns.cpp`, `number_theory.cpp` |
+| [`05-linked-lists-stacks-queues/`](./05-linked-lists-stacks-queues) | Module 5 | `linked_list_and_lru.cpp`, `monotonic_stack_queue.cpp`, `expression_evaluator.cpp` |
 | [`06-trees-and-heaps/`](./06-trees-and-heaps) | Module 6 | `tree_traversals_and_lca.cpp`, `heaps_and_k_way_merge.cpp` |
 | [`07-advanced-data-structures/`](./07-advanced-data-structures) | Module 7 | `trie_and_bitwise_trie.cpp`, `dsu.cpp`, `segment_and_fenwick_tree.cpp` |
 | [`08-graphs/`](./08-graphs) | Module 8 | `bfs_dfs.cpp`, `topo_sort_and_bipartite.cpp`, `shortest_paths.cpp`, `mst_and_tarjan.cpp` |
 | [`09-dynamic-programming/`](./09-dynamic-programming) | Module 9 | `dp_1d_and_knapsack.cpp`, `lcs_lis_grid.cpp`, `advanced_dp.cpp` |
-| [`templates/`](./templates) | CP Starter | [`cp_template.cpp`](./templates/cp_template.cpp) (fast I/O, aliases, `CustomHash`, debug macros) |
+| [`templates/`](./templates) | CP Starter | [`cp_template.cpp`](./templates/cp_template.cpp) (fast I/O, aliases, `CustomHash`, `-DLOCAL` debug macros) |
 | [`ROADMAP.md`](./ROADMAP.md) | 100 Problems | Curated 10-pattern checklist (Easy $\rightarrow$ Medium $\rightarrow$ Hard) |
-| [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Guidelines | Local build standards & Pull Request workflow |
+| [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Guidelines | Local `-std=c++20 -O2 -Wall -Wextra` standards & PR workflow |
 
 ---
 
@@ -58,16 +58,16 @@ Browse both the single-page reference below and standalone, CI-verified runnable
 
 | Track | Target Audience | Recommended Modules | Core Focus |
 | :--- | :--- | :--- | :--- |
-| **Beginner** | C++ & STL Foundations | [Module 1](#module-1-modern-c-essentials-for-dsa) · [Module 2](#module-2-complexity-analysis--bit-manipulation) | Fast I/O, STL containers/iterators, Big-O, bit manipulation |
-| **Intermediate** | Coding Interviews (Easy–Medium) | [Module 3](#module-3-arrays-strings--core-algorithmic-paradigms) · [Module 4](#module-4-recursion-backtracking--math-for-dsa) · [Module 5](#module-5-linked-lists-stacks--queues) | Sliding window, binary search on answer, backtracking, LRU/LFU, monotonic stack |
+| **Beginner** | C++ & STL Foundations | [Module 1](#module-1-modern-c1720-essentials-stl--bit-manipulation) | Fast I/O, STL containers/iterators, Big-O, bit manipulation |
+| **Intermediate** | Coding Interviews (Easy–Medium) | [Module 2](#module-2-arrays-prefix-sums-sliding-window--string-matching) · [Module 3](#module-3-binary-search--sorting-algorithms) · [Module 4](#module-4-recursion-backtracking--number-theory) · [Module 5](#module-5-linked-lists-stacks-queues--expression-evaluators) | Sliding window, binary search on answer, backtracking, LRU/LFU, expression evaluators |
 | **Advanced** | FAANG / Senior SDE Interviews | [Module 6](#module-6-trees-binary-search-trees--heaps) · [Module 8](#module-8-graphs-basic-to-advanced) · [Module 9](#module-9-dynamic-programming-dp-patterns) | Morris traversal, Binary Lifting LCA, Dijkstra/0-1 BFS, DP patterns |
-| **Competitive** | ICPC / Codeforces / Hard Rounds | [Module 7](#module-7-advanced-data-structures) · [Module 8](#module-8-graphs-basic-to-advanced) · [Module 10](#module-10-master-complexity--pattern-recognition-cheatsheet) | Trie, Bitwise Trie, DSU, Lazy Segment Tree, Fenwick, Tarjan SCC/Bridges |
+| **Competitive** | ICPC / Codeforces / Hard Rounds | [Module 7](#module-7-advanced-data-structures) · [Module 8](#module-8-graphs-basic-to-advanced) · [Module 9](#module-9-dynamic-programming-dp-patterns) | Trie, Bitwise Trie, DSU, Lazy Segment Tree, Fenwick, Tarjan SCC/Bridges, Bitmask DP |
 
 ---
 
-## Master Big-O & Constraint-to-Algorithm Lookup Table
+## Master Constraint-to-Complexity & Pattern Lookup Tables
 
-Use input size `N` (assuming ~$10^8$ operations/sec) to eliminate suboptimal approaches immediately:
+### Constraint-to-Complexity Guide (~$10^8$ Operations / Second Rule)
 
 | Input Size (`N`) | Max Acceptable Time | Typical Algorithms / Patterns |
 | :--- | :---: | :--- |
@@ -79,6 +79,26 @@ Use input size `N` (assuming ~$10^8$ operations/sec) to eliminate suboptimal app
 | $N \le 10^5 - 5 \cdot 10^5$ | $O(N \log N)$ or $O(N)$ | Sorting, Binary Search, Heap, Segment Tree, Fenwick, DSU, Dijkstra |
 | $N \le 10^6 - 10^7$ | $O(N)$ or $O(N \log \log N)$ | Two Pointers, Sliding Window, Prefix Sum, KMP/Z, Sieve, Monotonic Stack |
 | $N \ge 10^9$ | $O(\log N)$ / $O(\sqrt{N})$ / $O(1)$ | Binary Search on Answer, Binary Exponentiation, Math / GCD |
+
+### Problem-Pattern Recognition Matrix (Symptom $\rightarrow$ Data Structure $\rightarrow$ Template)
+
+| Problem Symptom / Clue | Exact Data Structure / Algorithm | Core Module | Target Complexity |
+| :--- | :--- | :---: | :---: |
+| *"Sorted array"* or *"Minimize the maximum / Maximize the minimum"* | **Binary Search** / **Binary Search on Answer** | [Module 3.1](#31-standard-binary-search-lowerupper-bound--binary-search-on-answer) | $O(\log N)$ / $O(N \log R)$ |
+| *"Contiguous subarray/substring with sum or unique constraint"* | **Sliding Window** / **Prefix Sum + HashMap** | [Module 2.1–2.2](#22-two-pointers--sliding-window) | $O(N)$ |
+| *"Exact substring occurrences in linear time"* | **KMP** / **Z-Algorithm** / **Rabin-Karp** | [Module 2.3](#23-linear-string-matching-kmp-rabin-karp--z-algorithm) | $O(N + M)$ |
+| *"Next greater/smaller element"* or *"Largest area histogram"* | **Monotonic Stack** | [Module 5.2](#52-monotonic-stack-monotonic-queue--expression-evaluators) | $O(N)$ |
+| *"Maximum/minimum in every window of size K"* | **Monotonic Deque** | [Module 5.2](#52-monotonic-stack-monotonic-queue--expression-evaluators) | $O(N)$ |
+| *"Arithmetic expression parsing / Precedence / Brackets"* | **Infix-to-Postfix / Two-Stack Evaluator** | [Module 5.2](#52-monotonic-stack-monotonic-queue--expression-evaluators) | $O(N)$ |
+| *"O(1) Cache eviction by recency / frequency"* | **LRU Cache** / **LFU Cache** | [Module 5.1](#51-singly-doubly-circular-linked-lists--core-algorithms) | $O(1)$ per op |
+| *"Top K / Kth largest / Merge K sorted streams"* | **Binary Heap (`priority_queue`)** | [Module 6.4](#64-binary-heaps-heapify-top-k--merge-k-sorted-lists) | $O(N \log K)$ |
+| *"Dynamic connectivity / Merging groups / Cycle in undirected graph"* | **Disjoint Set Union (DSU)** | [Module 7.2](#72-disjoint-set-union-dsu) | $O(\alpha(N))$ |
+| *"Frequent range sum/min/max queries + point/range updates"* | **Fenwick Tree (BIT)** / **Lazy Segment Tree** | [Module 7.3](#73-segment-tree-with-lazy-propagation--fenwick-tree-bit) | $O(\log N)$ per op |
+| *"Prefix matching / Autocomplete / Max XOR of two numbers"* | **Trie** / **Bitwise Trie** | [Module 7.1](#71-trie-prefix-tree--bitwise-trie-maximum-xor) | $O(L)$ / $O(31 \cdot N)$ |
+| *"Shortest path in unweighted / 0-1 / positive-weight / negative graph"* | **BFS** / **0-1 BFS** / **Dijkstra** / **Bellman-Ford** | [Module 8.3](#83-shortest-path-algorithms) | $O(V+E)$ to $O(VE)$ |
+| *"Task scheduling with dependencies / Course prerequisites"* | **Topological Sort (Kahn's BFS)** | [Module 8.2](#82-cycle-detection--topological-sort-kahns-bfs--dfs) | $O(V + E)$ |
+| *"Count ways / Optimal choice over overlapping subproblems"* | **Dynamic Programming** (1D/2D/Knapsack/Bitmask) | [Module 9](#module-9-dynamic-programming-dp-patterns) | Problem-dependent |
+| *"All combinations / Permutations / Valid board placements"* | **Backtracking** | [Module 4.1](#41-backtracking-state-space-modeling) | Exponential |
 
 ---
 
@@ -106,23 +126,24 @@ Use input size `N` (assuming ~$10^8$ operations/sec) to eliminate suboptimal app
 - [1-Minute Quick Start](#1-minute-quick-start)
 - [Repository Structure & Folder Index](#repository-structure--folder-index)
 - [Quick Navigation Roadmap](#quick-navigation-roadmap)
-- [Master Big-O & Constraint-to-Algorithm Lookup Table](#master-big-o--constraint-to-algorithm-lookup-table)
+- [Master Constraint-to-Complexity & Pattern Lookup Tables](#master-constraint-to-complexity--pattern-lookup-tables)
 - [Master Complexity Comparison Table](#master-complexity-comparison-table)
-- [Module 1: Modern C++ Essentials for DSA](#module-1-modern-c-essentials-for-dsa)
-- [Module 2: Complexity Analysis & Bit Manipulation](#module-2-complexity-analysis--bit-manipulation)
-- [Module 3: Arrays, Strings & Core Algorithmic Paradigms](#module-3-arrays-strings--core-algorithmic-paradigms)
-- [Module 4: Recursion, Backtracking & Math for DSA](#module-4-recursion-backtracking--math-for-dsa)
-- [Module 5: Linked Lists, Stacks & Queues](#module-5-linked-lists-stacks--queues)
+- [Module 1: Modern C++17/20 Essentials, STL & Bit Manipulation](#module-1-modern-c1720-essentials-stl--bit-manipulation)
+- [Module 2: Arrays, Prefix Sums, Sliding Window & String Matching](#module-2-arrays-prefix-sums-sliding-window--string-matching)
+- [Module 3: Binary Search & Sorting Algorithms](#module-3-binary-search--sorting-algorithms)
+- [Module 4: Recursion, Backtracking & Number Theory](#module-4-recursion-backtracking--number-theory)
+- [Module 5: Linked Lists, Stacks, Queues & Expression Evaluators](#module-5-linked-lists-stacks-queues--expression-evaluators)
 - [Module 6: Trees, Binary Search Trees & Heaps](#module-6-trees-binary-search-trees--heaps)
 - [Module 7: Advanced Data Structures](#module-7-advanced-data-structures)
 - [Module 8: Graphs (Basic to Advanced)](#module-8-graphs-basic-to-advanced)
 - [Module 9: Dynamic Programming (DP) Patterns](#module-9-dynamic-programming-dp-patterns)
-- [Module 10: Master Complexity & Pattern Recognition Cheatsheet](#module-10-master-complexity--pattern-recognition-cheatsheet)
 - [How to Contribute & Star](#how-to-contribute--star)
 
 ---
 
-## Module 1: Modern C++ Essentials for DSA
+## Module 1: Modern C++17/20 Essentials, STL & Bit Manipulation
+
+> **Runnable Code:** [`01-cpp-stl-and-bits/`](./01-cpp-stl-and-bits) (`stl_and_comparators.cpp`, `stl_benchmarks_and_memory.cpp`, `bit_manipulation.cpp`)
 
 Mastering C++ internals prevents subtle TLEs (Time Limit Exceeded), MLEs (Memory Limit Exceeded), and Undefined Behavior (UB) in interviews and contests.
 
@@ -331,11 +352,7 @@ void modernCppDemo() {
 > [!CAUTION]
 > Never erase from a container inside a range-based `for` loop (`for (auto x : s) s.erase(x)`). Use `it = container.erase(it);` in a `while` loop so you advance to the next valid iterator safely.
 
----
-
-## Module 2: Complexity Analysis & Bit Manipulation
-
-### 2.1 Asymptotic Notation, Amortized Analysis & Master Theorem
+### 1.5 Asymptotic Notation, Amortized Analysis & Master Theorem
 
 - **Big-$O$ ($f(n) = O(g(n))$):** Asymptotic **upper bound** (worst-case ceiling).
 - **Big-$\Omega$ ($f(n) = \Omega(g(n))$):** Asymptotic **lower bound** (at least this fast/slow).
@@ -353,7 +370,7 @@ void modernCppDemo() {
 | **Case 2 (Balanced levels)** | $f(n) = \Theta(n^{\log_b a} \log^k n)$ | $\Theta(n^{\log_b a} \log^{k+1} n)$ | Merge Sort: $a=2, b=2, f(n)=n \implies \Theta(n \log n)$ |
 | **Case 3 (Root dominates)** | $f(n) = \Omega(n^{\log_b a + \epsilon})$ | $\Theta(f(n))$ | Quickselect avg: $T(n) = T(n/2) + n \implies \Theta(n)$ |
 
-### 2.2 Bit Manipulation & Bitmasking
+### 1.6 Bit Manipulation & Bitmasking
 
 Bit operations execute in a single CPU cycle ($O(1)$). Always prefer `1ULL << k` or `1LL << k` when $k \ge 31$ because shifting a 32-bit signed `1 << 31` is **Undefined Behavior** in C++.
 
@@ -404,11 +421,20 @@ std::vector<std::vector<int>> generateSubsets(const std::vector<int>& nums) {
 }
 ```
 
+> [!WARNING]
+> **Interview & Contest Pitfalls (Module 1):**
+> - **Codeforces `unordered_map` Anti-Hash TLE:** Default `std::hash<long long>` in libstdc++ is the identity function—adversarial tests force $O(N^2)$ collisions. Always pass `CustomHash` (`splitmix64`) or use `std::sort` / `gp_hash_table`.
+> - **Signed Shift Undefined Behavior:** `1 << 31` on a 32-bit signed `int` is UB in C++. Always write `1ULL << k` or `1LL << k`.
+> - **XOR Self-Swap Aliasing Bug:** `a ^= b; b ^= a; a ^= b;` zeros out the variable if `&a == &b` (common when swapping `arr[i]` and `arr[j]` with `i == j`).
+> - **Iterator Invalidation:** Erasing from a `std::vector` or `std::set` inside `for (auto x : c)` causes UB. Use `it = c.erase(it);` in a `while` loop.
+
 ---
 
-## Module 3: Arrays, Strings & Core Algorithmic Paradigms
+## Module 2: Arrays, Prefix Sums, Sliding Window & String Matching
 
-### 3.1 Prefix Sums (1D & 2D), Kadane's, Dutch National Flag & Boyer-Moore
+> **Runnable Code:** [`02-arrays-and-strings/`](./02-arrays-and-strings) (`sliding_window.cpp`, `two_pointers.cpp`, `kadane_and_prefix_sums.cpp`, `string_matching.cpp`)
+
+### 2.1 Prefix Sums (1D/2D & Difference Array), Kadane's, Dutch National Flag & Boyer-Moore
 
 #### 1D & 2D Prefix Sums
 Precompute cumulative sums so any subarray/submatrix sum query answers in **$O(1)$**.
@@ -499,7 +525,7 @@ int majorityElement(const std::vector<int>& nums) {
 }
 ```
 
-### 3.2 Two Pointers & Sliding Window
+### 2.2 Two Pointers & Sliding Window
 
 ```text
 Converging Two Pointers (Sorted Two Sum):
@@ -546,121 +572,14 @@ int lengthOfLongestSubstring(const std::string& s) {
 }
 ```
 
-### 3.3 Binary Search & Binary Search on Answer
-
-Whenever a predicate `can(x)` is **monotonic** (`false, false, ..., true, true` or vice versa), you can binary search the answer space in $O(\log(\text{Range}) \cdot \text{Cost}(\text{can}))$.
-
-> [!TIP]
-> Always compute `mid = lo + (hi - lo) / 2` to prevent signed integer overflow when `lo + hi > INT_MAX`.
-
-```cpp
-#include <algorithm>
-#include <numeric>
-#include <vector>
-
-// Standard Binary Search + Lower Bound. Time: O(log N), Space: O(1)
-int lowerBound(const std::vector<int>& nums, int target) {
-    int lo = 0, hi = static_cast<int>(nums.size()); // [lo, hi) half-open
-    while (lo < hi) {
-        int mid = lo + (hi - lo) / 2;
-        if (nums[mid] >= target) hi = mid;
-        else lo = mid + 1;
-    }
-    return lo;
-}
-
-// Binary Search on Answer Template (e.g., Ship Packages Within D Days)
-// Monotonicity: if capacity `cap` works, any capacity > `cap` also works.
-int minShipCapacity(const std::vector<int>& weights, int days) {
-    int lo = *std::max_element(weights.begin(), weights.end());
-    int hi = std::accumulate(weights.begin(), weights.end(), 0);
-
-    auto canShip = [&](int cap) -> bool {
-        int usedDays = 1, curLoad = 0;
-        for (int w : weights) {
-            if (curLoad + w > cap) {
-                ++usedDays;
-                curLoad = 0;
-            }
-            curLoad += w;
-        }
-        return usedDays <= days;
-    };
-
-    int ans = hi;
-    while (lo <= hi) {
-        int mid = lo + (hi - lo) / 2;
-        if (canShip(mid)) {
-            ans = mid;
-            hi = mid - 1; // try smaller capacity
-        } else {
-            lo = mid + 1;
-        }
-    }
-    return ans;
-}
-```
-
-### 3.4 Sorting Algorithms & String Matching (KMP, Rabin-Karp & Z-Algorithm)
-
-#### Sorting Comparison Table
-
-| Algorithm | Best | Average | Worst | Space | Stable? | Notes |
-| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Merge Sort** | $O(N \log N)$ | $O(N \log N)$ | $O(N \log N)$ | $O(N)$ | Yes | Ideal for linked lists & inversion count |
-| **Quick Sort** | $O(N \log N)$ | $O(N \log N)$ | $O(N^2)$ | $O(\log N)$ | No | Fastest in practice (cache-friendly); randomize pivot |
-| **Heap Sort** | $O(N \log N)$ | $O(N \log N)$ | $O(N \log N)$ | $O(1)$ | No | Used in `std::sort` fallback (Introsort) |
-| **Counting Sort** | $O(N + K)$ | $O(N + K)$ | $O(N + K)$ | $O(K)$ | Yes | Non-comparison; great when range $K$ is small |
-| **Radix Sort** | $O(d(N + B))$ | $O(d(N + B))$ | $O(d(N + B))$ | $O(N + B)$ | Yes | Sorts 32/64-bit ints in linear passes ($d$ digits) |
-
-<details>
-<summary><strong>Code: Merge Sort & Randomized Quick Sort</strong></summary>
-
-```cpp
-#include <cstdlib>
-#include <utility>
-#include <vector>
-
-void mergeSort(std::vector<int>& a, int l, int r, std::vector<int>& tmp) {
-    if (l >= r) return;
-    int m = l + (r - l) / 2;
-    mergeSort(a, l, m, tmp);
-    mergeSort(a, m + 1, r, tmp);
-    int i = l, j = m + 1, k = l;
-    while (i <= m && j <= r) tmp[k++] = (a[i] <= a[j]) ? a[i++] : a[j++];
-    while (i <= m) tmp[k++] = a[i++];
-    while (j <= r) tmp[k++] = a[j++];
-    for (int p = l; p <= r; ++p) a[p] = tmp[p];
-}
-
-int partition(std::vector<int>& a, int l, int r) {
-    int pivotIdx = l + std::rand() % (r - l + 1);
-    std::swap(a[pivotIdx], a[r]);
-    int pivot = a[r], i = l;
-    for (int j = l; j < r; ++j) {
-        if (a[j] < pivot) std::swap(a[i++], a[j]);
-    }
-    std::swap(a[i], a[r]);
-    return i;
-}
-
-void quickSort(std::vector<int>& a, int l, int r) {
-    if (l >= r) return;
-    int p = partition(a, l, r);
-    quickSort(a, l, p - 1);
-    quickSort(a, p + 1, r);
-}
-```
-
-</details>
-
-#### String Matching: KMP, Rabin-Karp & Z-Algorithm
+### 2.3 Linear String Matching (KMP, Rabin-Karp & Z-Algorithm)
 
 - **KMP (Knuth-Morris-Pratt):** Builds the Longest Prefix Suffix (`lps`) array in $O(M)$ so the text pointer **never moves backward**. Total time: **$O(N + M)$** deterministic.
 - **Rabin-Karp:** Uses a **rolling hash** to compare pattern and window hashes in $O(1)$, verifying character-by-character only on hash match. Average: **$O(N + M)$**, worst-case $O(NM)$ on hash collisions (mitigate with double hashing).
-- **Z-Algorithm:** Builds `z[i]` = length of the longest substring starting at `i` that matches a prefix of the string in **$O(N + M)$** using a sliding `[l, r]` Z-box. Run on `pat + '#' + text`; any index where `z[i] == m` is a match!
+- **Z-Algorithm:** Builds `z[i]` = length of the longest substring starting at `i` that matches a prefix of the string in **$O(N + M)$** using a sliding `[l, r]` Z-box. Run on `pat + '\x01' + text`; any index where `z[i] == m` is a match!
 
 ```cpp
+#include <algorithm>
 #include <string>
 #include <vector>
 
@@ -731,7 +650,7 @@ std::vector<int> zAlgorithmSearch(const std::string& text, const std::string& pa
     int m = static_cast<int>(pat.size());
     if (m == 0 || m > static_cast<int>(text.size())) return {};
 
-    std::string combined = pat + '\x01' + text; // '\x01' delimiter never appears in standard text
+    std::string combined = pat + '\x01' + text;
     int len = static_cast<int>(combined.size());
     std::vector<int> z(len, 0);
     for (int i = 1, l = 0, r = 0; i < len; ++i) {
@@ -762,9 +681,170 @@ std::vector<int> zAlgorithmSearch(const std::string& text, const std::string& pa
 
 </details>
 
+> [!WARNING]
+> **Interview & Contest Pitfalls (Module 2):**
+> - **Kadane's All-Negative Bug:** Setting `best = 0` returns `0` instead of the largest negative element (e.g., `{-5, -2, -9}`). Always initialize `cur = best = nums[0]`.
+> - **Sliding Window Shrinking:** Use `while (invalid)` rather than `if (invalid)` for variable windows—one step of `left++` may not restore validity.
+> - **Rabin-Karp Negative Rolling Hash:** Subtracting the outgoing character hash in C++ can go negative; always add `+ MOD` before `% MOD`.
+> - **Delimiter Collision in Z-Algorithm:** Never use `'#'` or `'$'` as a separator if the input text may contain punctuation; use `'\x01'` or check character set bounds.
+
 ---
 
-## Module 4: Recursion, Backtracking & Math for DSA
+## Module 3: Binary Search & Sorting Algorithms
+
+> **Runnable Code:** [`03-searching-and-sorting/`](./03-searching-and-sorting) (`binary_search.cpp`, `binary_search_on_answer.cpp`, `sorting_algorithms.cpp`)
+
+### 3.1 Standard Binary Search, Lower/Upper Bound & Binary Search on Answer
+
+Whenever a predicate `can(x)` is **monotonic** (`false, false, ..., true, true` or vice versa), you can binary search the answer space in $O(\log(\text{Range}) \cdot \text{Cost}(\text{can}))$.
+
+> [!TIP]
+> Always compute `mid = lo + (hi - lo) / 2` to prevent signed integer overflow when `lo + hi > INT_MAX`.
+
+```cpp
+#include <algorithm>
+#include <numeric>
+#include <vector>
+
+// Standard Binary Search + Lower Bound. Time: O(log N), Space: O(1)
+int lowerBound(const std::vector<int>& nums, int target) {
+    int lo = 0, hi = static_cast<int>(nums.size()); // [lo, hi) half-open
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] >= target) hi = mid;
+        else lo = mid + 1;
+    }
+    return lo;
+}
+
+// Binary Search on Answer Template (e.g., Ship Packages Within D Days)
+// Monotonicity: if capacity `cap` works, any capacity > `cap` also works.
+int minShipCapacity(const std::vector<int>& weights, int days) {
+    int lo = *std::max_element(weights.begin(), weights.end());
+    int hi = std::accumulate(weights.begin(), weights.end(), 0);
+
+    auto canShip = [&](int cap) -> bool {
+        int usedDays = 1, curLoad = 0;
+        for (int w : weights) {
+            if (curLoad + w > cap) {
+                ++usedDays;
+                curLoad = 0;
+            }
+            curLoad += w;
+        }
+        return usedDays <= days;
+    };
+
+    int ans = hi;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (canShip(mid)) {
+            ans = mid;
+            hi = mid - 1; // try smaller capacity
+        } else {
+            lo = mid + 1;
+        }
+    }
+    return ans;
+}
+```
+
+### 3.2 Sorting Algorithms Comparison Table & Implementations
+
+| Algorithm | Best | Average | Worst | Space | Stable? | Notes |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Merge Sort** | $O(N \log N)$ | $O(N \log N)$ | $O(N \log N)$ | $O(N)$ | Yes | Ideal for linked lists & inversion count |
+| **Quick Sort** | $O(N \log N)$ | $O(N \log N)$ | $O(N^2)$ | $O(\log N)$ | No | Fastest in practice (cache-friendly); randomize pivot |
+| **Heap Sort** | $O(N \log N)$ | $O(N \log N)$ | $O(N \log N)$ | $O(1)$ | No | Used in `std::sort` fallback (Introsort) |
+| **Counting Sort** | $O(N + K)$ | $O(N + K)$ | $O(N + K)$ | $O(K)$ | Yes | Non-comparison; great when range $K$ is small |
+| **Radix Sort** | $O(d(N + B))$ | $O(d(N + B))$ | $O(d(N + B))$ | $O(N + B)$ | Yes | Sorts 32/64-bit ints in linear passes ($d$ digits) |
+
+<details>
+<summary><strong>Code: Merge Sort, Randomized Quick Sort, Heap Sort, Counting Sort & Radix Sort</strong></summary>
+
+```cpp
+#include <algorithm>
+#include <cstdlib>
+#include <utility>
+#include <vector>
+
+void mergeSort(std::vector<int>& a, int l, int r, std::vector<int>& tmp) {
+    if (l >= r) return;
+    int m = l + (r - l) / 2;
+    mergeSort(a, l, m, tmp);
+    mergeSort(a, m + 1, r, tmp);
+    int i = l, j = m + 1, k = l;
+    while (i <= m && j <= r) tmp[k++] = (a[i] <= a[j]) ? a[i++] : a[j++];
+    while (i <= m) tmp[k++] = a[i++];
+    while (j <= r) tmp[k++] = a[j++];
+    for (int p = l; p <= r; ++p) a[p] = tmp[p];
+}
+
+int partition(std::vector<int>& a, int l, int r) {
+    int pivotIdx = l + std::rand() % (r - l + 1);
+    std::swap(a[pivotIdx], a[r]);
+    int pivot = a[r], i = l;
+    for (int j = l; j < r; ++j) {
+        if (a[j] < pivot) std::swap(a[i++], a[j]);
+    }
+    std::swap(a[i], a[r]);
+    return i;
+}
+
+void quickSort(std::vector<int>& a, int l, int r) {
+    if (l >= r) return;
+    int p = partition(a, l, r);
+    quickSort(a, l, p - 1);
+    quickSort(a, p + 1, r);
+}
+
+void heapSort(std::vector<int>& a) {
+    auto siftDown = [&](int n, int i) {
+        while (true) {
+            int largest = i, l = 2 * i + 1, r = 2 * i + 2;
+            if (l < n && a[l] > a[largest]) largest = l;
+            if (r < n && a[r] > a[largest]) largest = r;
+            if (largest == i) break;
+            std::swap(a[i], a[largest]);
+            i = largest;
+        }
+    };
+    int n = static_cast<int>(a.size());
+    for (int i = n / 2 - 1; i >= 0; --i) siftDown(n, i);
+    for (int i = n - 1; i > 0; --i) {
+        std::swap(a[0], a[i]);
+        siftDown(i, 0);
+    }
+}
+
+void radixSort(std::vector<int>& a) {
+    if (a.empty()) return;
+    std::vector<int> out(a.size());
+    for (int shift = 0; shift < 32; shift += 8) {
+        int count[256] = {0};
+        for (int x : a) ++count[(x >> shift) & 0xFF];
+        for (int i = 1; i < 256; ++i) count[i] += count[i - 1];
+        for (int i = static_cast<int>(a.size()) - 1; i >= 0; --i) {
+            out[--count[(a[i] >> shift) & 0xFF]] = a[i];
+        }
+        a.swap(out);
+    }
+}
+```
+
+</details>
+
+> [!WARNING]
+> **Interview & Contest Pitfalls (Module 3):**
+> - **Binary Search Infinite Loop:** With `while (lo < hi)`, setting `lo = mid` (instead of `lo = mid + 1`) loops forever when `hi == lo + 1` unless you bias `mid = lo + (hi - lo + 1) / 2`.
+> - **`hi = n` vs `hi = n - 1`:** Use half-open `[0, n)` for `lowerBound` so "not found / insert at end" cleanly returns `n`.
+> - **QuickSort Worst-Case:** Fixed last-element pivot hits $O(N^2)$ on already-sorted or all-equal arrays—always randomize the pivot or use `std::sort`.
+
+---
+
+## Module 4: Recursion, Backtracking & Number Theory
+
+> **Runnable Code:** [`04-recursion-backtracking-math/`](./04-recursion-backtracking-math) (`backtracking_patterns.cpp`, `number_theory.cpp`)
 
 ### 4.1 Backtracking State-Space Modeling
 
@@ -944,9 +1024,17 @@ long long modInverseGeneral(long long a, long long mod) {
 }
 ```
 
+> [!WARNING]
+> **Interview & Contest Pitfalls (Module 4):**
+> - **Negative Modulo in C++:** Unlike Python, `-7 % 5 == -2` in C++. Always normalize subtraction/negative residues with `((a % mod) + mod) % mod`.
+> - **LCM Overflow:** Writing `(a * b) / gcd(a, b)` overflows `long long` even when the final LCM fits! Always divide first: `(a / gcd(a, b)) * b`.
+> - **Duplicate Subsets/Permutations:** When inputs have duplicates, sort first and skip `if (i > idx && cand[i] == cand[i - 1]) continue;`—never forget to `pop_back()` on every exit path.
+
 ---
 
-## Module 5: Linked Lists, Stacks & Queues
+## Module 5: Linked Lists, Stacks, Queues & Expression Evaluators
+
+> **Runnable Code:** [`05-linked-lists-stacks-queues/`](./05-linked-lists-stacks-queues) (`linked_list_and_lru.cpp`, `monotonic_stack_queue.cpp`, `expression_evaluator.cpp`)
 
 ### 5.1 Singly, Doubly, Circular Linked Lists & Core Algorithms
 
@@ -1110,16 +1198,18 @@ public:
 };
 ```
 
-### 5.2 Monotonic Stack, Monotonic Queue & Infix-to-Postfix
+### 5.2 Monotonic Stack, Monotonic Queue & Expression Evaluators
 
 - **Monotonic Stack:** Maintains elements in strictly increasing or decreasing order. Every element is pushed and popped **at most once** $\implies$ **$O(N)$ total time**.
 - **Monotonic Deque:** Maintains candidate maxima/minima for a sliding window in **$O(N)$ total time**.
+- **Infix-to-Postfix & Two-Stack Direct Evaluator:** Handles multi-digit numbers, operator precedence (`^` > `*`/`/` > `+`/`-`), right-associativity of `^` (`2^3^2 == 512`), parentheses, unary minus, malformed expressions, and division-by-zero traps in **$O(N)$**.
 
 ```cpp
 #include <algorithm>
 #include <cctype>
 #include <deque>
 #include <stack>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -1169,7 +1259,7 @@ std::vector<int> maxSlidingWindow(const std::vector<int>& nums, int k) {
     return res;
 }
 
-// 4. Infix to Postfix (Shunting-Yard) & Postfix Evaluation. Time: O(N), Space: O(N)
+// 4. Two-Stack Direct Expression Evaluator (supports multi-digit, '^' right-assoc & div-by-zero check)
 int precedence(char op) {
     if (op == '^') return 3;
     if (op == '*' || op == '/') return 2;
@@ -1177,56 +1267,81 @@ int precedence(char op) {
     return 0;
 }
 
-std::string infixToPostfix(const std::string& expr) {
-    std::stack<char> ops;
-    std::string out;
-    for (char ch : expr) {
-        if (std::isspace(static_cast<unsigned char>(ch))) continue;
-        if (std::isalnum(static_cast<unsigned char>(ch))) {
-            out.push_back(ch);
-        } else if (ch == '(') {
-            ops.push(ch);
-        } else if (ch == ')') {
-            while (!ops.empty() && ops.top() != '(') {
-                out.push_back(ops.top());
-                ops.pop();
-            }
-            if (!ops.empty()) ops.pop();
-        } else {
-            while (!ops.empty() && ops.top() != '(' &&
-                   (precedence(ops.top()) > precedence(ch) ||
-                    (precedence(ops.top()) == precedence(ch) && ch != '^'))) {
-                out.push_back(ops.top());
-                ops.pop();
-            }
-            ops.push(ch);
-        }
+long long applyOp(long long a, long long b, char op) {
+    if (op == '+') return a + b;
+    if (op == '-') return a - b;
+    if (op == '*') return a * b;
+    if (op == '/') {
+        if (b == 0) throw std::runtime_error("Division by zero");
+        return a / b;
     }
-    while (!ops.empty()) { out.push_back(ops.top()); ops.pop(); }
-    return out;
+    long long res = 1;
+    while (b > 0) { if (b & 1) res *= a; a *= a; b >>= 1; }
+    return res;
 }
 
-int evalPostfix(const std::string& postfix) {
-    std::stack<int> st;
-    for (char ch : postfix) {
-        if (std::isdigit(static_cast<unsigned char>(ch))) {
-            st.push(ch - '0');
+long long evalInfixTwoStack(const std::string& expr) {
+    std::stack<long long> vals;
+    std::stack<char> ops;
+    auto reduce = [&]() {
+        if (vals.size() < 2 || ops.empty()) throw std::runtime_error("Malformed expression");
+        long long b = vals.top(); vals.pop();
+        long long a = vals.top(); vals.pop();
+        char op = ops.top(); ops.pop();
+        vals.push(applyOp(a, b, op));
+    };
+
+    int n = static_cast<int>(expr.size());
+    bool expectUnary = true;
+    for (int i = 0; i < n; ) {
+        unsigned char uch = static_cast<unsigned char>(expr[i]);
+        if (std::isspace(uch)) { ++i; continue; }
+        if (std::isdigit(uch) || (expr[i] == '-' && expectUnary && i + 1 < n &&
+                                  std::isdigit(static_cast<unsigned char>(expr[i + 1])))) {
+            long long sign = 1, num = 0;
+            if (expr[i] == '-') { sign = -1; ++i; }
+            while (i < n && std::isdigit(static_cast<unsigned char>(expr[i]))) {
+                num = num * 10 + (expr[i++] - '0');
+            }
+            vals.push(sign * num);
+            expectUnary = false;
+        } else if (expr[i] == '(') {
+            ops.push('('); ++i; expectUnary = true;
+        } else if (expr[i] == ')') {
+            while (!ops.empty() && ops.top() != '(') reduce();
+            if (ops.empty()) throw std::runtime_error("Mismatched parentheses");
+            ops.pop(); ++i; expectUnary = false;
         } else {
-            int b = st.top(); st.pop();
-            int a = st.top(); st.pop();
-            if (ch == '+') st.push(a + b);
-            else if (ch == '-') st.push(a - b);
-            else if (ch == '*') st.push(a * b);
-            else if (ch == '/') st.push(a / b);
+            if (expectUnary) throw std::runtime_error("Unexpected operator");
+            while (!ops.empty() && ops.top() != '(' &&
+                   (precedence(ops.top()) > precedence(expr[i]) ||
+                    (precedence(ops.top()) == precedence(expr[i]) && expr[i] != '^'))) {
+                reduce();
+            }
+            ops.push(expr[i++]);
+            expectUnary = true;
         }
     }
-    return st.top();
+    if (expectUnary) throw std::runtime_error("Incomplete expression");
+    while (!ops.empty()) {
+        if (ops.top() == '(') throw std::runtime_error("Mismatched parentheses");
+        reduce();
+    }
+    return vals.top();
 }
 ```
+
+> [!WARNING]
+> **Interview & Contest Pitfalls (Module 5):**
+> - **Expression Evaluators (Division-by-Zero & Malformed Input):** Never assume single-digit operands or valid input! Check `b == 0` before dividing, validate `vals.size() >= 2` and unmatched `'('`/`')'`, and treat `^` as **right-associative** (`2^3^2 == 512`, not `64`).
+> - **Merge Sort Midpoint on Linked List:** Initialize `fast = head->next` (not `head`), otherwise a 2-node list never splits and causes infinite recursion!
+> - **Histogram Stack Flush:** Always append a sentinel height `0` at index `i == n` to flush remaining bars from the monotonic stack.
 
 ---
 
 ## Module 6: Trees, Binary Search Trees & Heaps
+
+> **Runnable Code:** [`06-trees-and-heaps/`](./06-trees-and-heaps) (`tree_traversals_and_lca.cpp`, `heaps_and_k_way_merge.cpp`)
 
 ### 6.1 Binary Tree Traversals (Recursive, Iterative & Morris $O(1)$ Space)
 
@@ -1582,9 +1697,17 @@ ListNodeHeap* mergeKLists(const std::vector<ListNodeHeap*>& lists) {
 }
 ```
 
+> [!WARNING]
+> **Interview & Contest Pitfalls (Module 6):**
+> - **BST Validation Bug:** Checking only `left->val < root->val < right->val` passes invalid trees (e.g., `6` in the right subtree of `5` when `5` is left child of `7`). Always propagate `LLONG_MIN` / `LLONG_MAX` bounds.
+> - **Morris Traversal Thread Leak:** Failing to reset `pred->right = nullptr` mutates the tree into a graph with cycles!
+> - **Top-K Heap Choice:** Use a **min-heap** of size $K$ for the $K$ **largest** elements (and a max-heap of size $K$ for the $K$ **smallest**), avoiding $O(N \log N)$ full sorting.
+
 ---
 
 ## Module 7: Advanced Data Structures
+
+> **Runnable Code:** [`07-advanced-data-structures/`](./07-advanced-data-structures) (`trie_and_bitwise_trie.cpp`, `dsu.cpp`, `segment_and_fenwick_tree.cpp`)
 
 ### 7.1 Trie (Prefix Tree) & Bitwise Trie (Maximum XOR)
 
@@ -1825,9 +1948,17 @@ public:
 };
 ```
 
+> [!WARNING]
+> **Interview & Contest Pitfalls (Module 7):**
+> - **Segment Tree Array Size:** Allocating `2 * N` crashes with out-of-bounds access on recursive segment trees when `N` isn't a power of 2—always allocate **`4 * N`**.
+> - **Lazy Propagation `push()` Order:** Always `push(node, l, r)` **before** recursing into `2 * node` or `2 * node + 1` in both `update()` and `query()`.
+> - **Bitwise Trie Sign Bit:** Standard `b = 30` down to `0` assumes non-negative 32-bit `int`s.
+
 ---
 
 ## Module 8: Graphs (Basic to Advanced)
+
+> **Runnable Code:** [`08-graphs/`](./08-graphs) (`bfs_dfs.cpp`, `topo_sort_and_bipartite.cpp`, `shortest_paths.cpp`, `mst_and_tarjan.cpp`)
 
 ### 8.1 Representations, BFS, DFS, Connected Components & Bipartite Check
 
@@ -2204,9 +2335,17 @@ void findBridgesAndArticulation(
 }
 ```
 
+> [!WARNING]
+> **Interview & Contest Pitfalls (Module 8):**
+> - **Dijkstra Stale Queue Entries:** Without `if (d > dist[u]) continue;`, Dijkstra re-expands outdated states and degrades to $O(E^2 \log V)$ on dense graphs. Never run Dijkstra with negative edges!
+> - **Directed vs. Undirected Cycle Check:** In directed graphs, reaching a previously finished node (`state[v] == 2`) is a cross/forward edge—**not** a cycle. Only `state[v] == 1` (active recursion stack) is a cycle.
+> - **Tarjan Bridges vs. Articulation Points:** Bridges check strict `low[v] > tin[u]`; articulation points check `low[v] >= tin[u]` for non-root nodes and `children > 1` for the DFS root.
+
 ---
 
 ## Module 9: Dynamic Programming (DP) Patterns
+
+> **Runnable Code:** [`09-dynamic-programming/`](./09-dynamic-programming) (`dp_1d_and_knapsack.cpp`, `lcs_lis_grid.cpp`, `advanced_dp.cpp`)
 
 ### 9.1 The 3-Stage DP Framework (Memoization $\rightarrow$ Tabulation $\rightarrow$ Space Optimization)
 
@@ -2409,56 +2548,11 @@ int tsp(const std::vector<std::vector<int>>& dist) {
 
 </details>
 
-#### Iterators & Invalidation Rules
-
-| Container | Iterator Category | Supports `it + k`? | Invalidation on Insert / Erase |
-| :--- | :--- | :---: | :--- |
-| `vector<T>` | Random Access | Yes (`O(1)`) | Insert/reallocation invalidates **all** iterators; erase invalidates from point of erase onward |
-| `deque<T>` | Random Access | Yes (`O(1)`) | Insert at middle invalidates all; `push_front`/`push_back` invalidates iterators (pointers/refs remain valid) |
-| `list<T>` | Bidirectional | No (`std::next`) | Insert/erase **never** invalidates other nodes' iterators (except erased element) |
-| `set` / `map` | Bidirectional | No (`++it`/`--it`) | Insert/erase **never** invalidates iterators to other elements |
-| `unordered_map/set` | Forward | No (`++it` only) | Rehash on insert invalidates iterators; erase invalidates only the erased element |
-
-> [!CAUTION]
-> Never erase from a container inside a range-based `for` loop (`for (auto x : s) s.erase(x)`). Use `it = container.erase(it);` in a `while` loop so you advance to the next valid iterator safely.
-
----
-
-## Module 10: Master Complexity & Pattern Recognition Cheatsheet
-
-### 10.1 Constraint-to-Complexity Guide (~$10^8$ Operations / Second Rule)
-
-In competitive programming and online assessments, `N` tells you the required time complexity before you even write a line of code:
-
-| Input Size (`N`) | Max Acceptable Complexity | Typical Algorithms / Techniques |
-| :--- | :---: | :--- |
-| $N \le 10$ | $O(N!)$ | Backtracking, Permutations, N-Queens |
-| $N \le 20$ | $O(2^N)$ or $O(N^2 \cdot 2^N)$ | Bitmask DP (TSP), Meet-in-the-Middle, Subsets |
-| $N \le 100$ | $O(N^4)$ | 4D DP, brute-force quadruples |
-| $N \le 400$ | $O(N^3)$ | Floyd-Warshall, Interval DP (MCM) |
-| $N \le 2\,000 - 5\,000$ | $O(N^2)$ | 2D DP (LCS/Edit Distance), nested loops |
-| $N \le 10^5 - 5 \cdot 10^5$ | $O(N \log N)$ or $O(N)$ | Sorting, Binary Search, Heap, Segment Tree, Fenwick, DSU, Dijkstra |
-| $N \le 10^6 - 10^7$ | $O(N)$ or $O(N \log \log N)$ | Two Pointers, Sliding Window, Prefix Sum, KMP, Sieve, Monotonic Stack |
-| $N \ge 10^9$ | $O(\log N)$ or $O(\sqrt{N})$ or $O(1)$ | Binary Search on Answer, Binary Exponentiation, Math / Prime Factorization |
-
-### 10.2 Problem-Pattern Recognition Matrix (Symptom $\rightarrow$ Data Structure $\rightarrow$ Template)
-
-| Problem Symptom / Clue | Exact Data Structure / Algorithm | Core Template / Module | Target Complexity |
-| :--- | :--- | :--- | :---: |
-| *"Sorted array"* or *"Minimize the maximum / Maximize the minimum"* | **Binary Search** / **Binary Search on Answer** | [Module 3.3](#33-binary-search--binary-search-on-answer) | $O(\log N)$ / $O(N \log R)$ |
-| *"Contiguous subarray/substring with sum or unique constraint"* | **Sliding Window** / **Prefix Sum + HashMap** | [Module 3.1–3.2](#32-two-pointers--sliding-window) | $O(N)$ |
-| *"Exact substring occurrences in linear time"* | **KMP** / **Z-Algorithm** / **Rabin-Karp** | [Module 3.4](#34-sorting-algorithms--string-matching-kmp-rabin-karp--z-algorithm) | $O(N + M)$ |
-| *"Next greater/smaller element"* or *"Largest area histogram"* | **Monotonic Stack** | [Module 5.2](#52-monotonic-stack-monotonic-queue--infix-to-postfix) | $O(N)$ |
-| *"Maximum/minimum in every window of size K"* | **Monotonic Deque** | [Module 5.2](#52-monotonic-stack-monotonic-queue--infix-to-postfix) | $O(N)$ |
-| *"O(1) Cache eviction by recency / frequency"* | **LRU Cache** / **LFU Cache** | [Module 5.1](#51-singly-doubly-circular-linked-lists--core-algorithms) | $O(1)$ per op |
-| *"Top K / Kth largest / Merge K sorted streams"* | **Binary Heap (`priority_queue`)** | [Module 6.4](#64-binary-heaps-heapify-top-k--merge-k-sorted-lists) | $O(N \log K)$ |
-| *"Dynamic connectivity / Merging groups / Cycle in undirected graph"* | **Disjoint Set Union (DSU)** | [Module 7.2](#72-disjoint-set-union-dsu) | $O(\alpha(N))$ |
-| *"Frequent range sum/min/max queries + point/range updates"* | **Fenwick Tree (BIT)** / **Lazy Segment Tree** | [Module 7.3](#73-segment-tree-with-lazy-propagation--fenwick-tree-bit) | $O(\log N)$ per op |
-| *"Prefix matching / Autocomplete / Max XOR of two numbers"* | **Trie** / **Bitwise Trie** | [Module 7.1](#71-trie-prefix-tree--bitwise-trie-maximum-xor) | $O(L)$ / $O(31 \cdot N)$ |
-| *"Shortest path in unweighted / 0-1 / positive-weight / negative graph"* | **BFS** / **0-1 BFS** / **Dijkstra** / **Bellman-Ford** | [Module 8.3](#83-shortest-path-algorithms) | $O(V+E)$ to $O(VE)$ |
-| *"Task scheduling with dependencies / Course prerequisites"* | **Topological Sort (Kahn's BFS)** | [Module 8.2](#82-cycle-detection--topological-sort-kahns-bfs--dfs) | $O(V + E)$ |
-| *"Count ways / Optimal choice over overlapping subproblems"* | **Dynamic Programming** (1D/2D/Knapsack/Bitmask) | [Module 9](#module-9-dynamic-programming-dp-patterns) | Problem-dependent |
-| *"All combinations / Permutations / Valid board placements"* | **Backtracking** | [Module 4.1](#41-backtracking-state-space-modeling) | Exponential |
+> [!WARNING]
+> **Interview & Contest Pitfalls (Module 9):**
+> - **0/1 vs. Unbounded Knapsack Inner Loop:** Iterating `w` forward in 0/1 Knapsack silently reuses the same item multiple times! Use `w = W` down to `wt[i]` for 0/1, and `w = wt[i]` up to `W` for unbounded.
+> - **LIS `lower_bound` vs. `upper_bound`:** `lower_bound` finds **strictly increasing** subsequences; switch to `upper_bound` for **non-decreasing** (`<=`).
+> - **`INT_MAX` Addition Overflow:** Using `INT_MAX` as `INF` in DP/Floyd-Warshall causes signed overflow on `INF + weight`. Use `1e9` (for `int`) or `4e18` (for `long long`).
 
 > Ready to practice? Track your progress across 100 curated problems in [`ROADMAP.md`](./ROADMAP.md) using [`templates/cp_template.cpp`](./templates/cp_template.cpp).
 

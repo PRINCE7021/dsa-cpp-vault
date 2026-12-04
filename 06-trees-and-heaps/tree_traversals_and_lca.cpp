@@ -2,6 +2,8 @@
 #include <cassert>
 #include <climits>
 #include <iostream>
+#include <map>
+#include <queue>
 #include <stack>
 #include <utility>
 #include <vector>
@@ -149,6 +151,103 @@ void freeTree(TreeNode* root) {
     delete root;
 }
 
+std::vector<int> iterativePreorder(TreeNode* root) {
+    if (!root) return {};
+    std::vector<int> res;
+    std::stack<TreeNode*> st;
+    st.push(root);
+    while (!st.empty()) {
+        TreeNode* cur = st.top(); st.pop();
+        res.push_back(cur->val);
+        if (cur->right) st.push(cur->right);
+        if (cur->left) st.push(cur->left);
+    }
+    return res;
+}
+
+std::vector<int> iterativePostorder(TreeNode* root) {
+    if (!root) return {};
+    std::vector<int> res;
+    std::stack<TreeNode*> st;
+    st.push(root);
+    while (!st.empty()) {
+        TreeNode* cur = st.top(); st.pop();
+        res.push_back(cur->val);
+        if (cur->left) st.push(cur->left);
+        if (cur->right) st.push(cur->right);
+    }
+    std::reverse(res.begin(), res.end());
+    return res;
+}
+
+bool isLeaf(TreeNode* node) { return node && !node->left && !node->right; }
+
+void addLeftBoundary(TreeNode* root, std::vector<int>& res) {
+    TreeNode* cur = root->left;
+    while (cur) {
+        if (!isLeaf(cur)) res.push_back(cur->val);
+        cur = cur->left ? cur->left : cur->right;
+    }
+}
+
+void addLeaves(TreeNode* root, std::vector<int>& res) {
+    if (!root) return;
+    if (isLeaf(root)) { res.push_back(root->val); return; }
+    addLeaves(root->left, res);
+    addLeaves(root->right, res);
+}
+
+void addRightBoundary(TreeNode* root, std::vector<int>& res) {
+    std::vector<int> tmp;
+    TreeNode* cur = root->right;
+    while (cur) {
+        if (!isLeaf(cur)) tmp.push_back(cur->val);
+        cur = cur->right ? cur->right : cur->left;
+    }
+    for (int i = static_cast<int>(tmp.size()) - 1; i >= 0; --i) res.push_back(tmp[i]);
+}
+
+std::vector<int> boundaryTraversal(TreeNode* root) {
+    if (!root) return {};
+    std::vector<int> res;
+    if (!isLeaf(root)) res.push_back(root->val);
+    addLeftBoundary(root, res);
+    addLeaves(root, res);
+    addRightBoundary(root, res);
+    return res;
+}
+
+std::vector<std::vector<int>> verticalOrder(TreeNode* root) {
+    if (!root) return {};
+    std::map<int, std::vector<int>> cols;
+    std::queue<std::pair<TreeNode*, int>> q;
+    q.push({root, 0});
+    while (!q.empty()) {
+        auto [node, col] = q.front(); q.pop();
+        cols[col].push_back(node->val);
+        if (node->left) q.push({node->left, col - 1});
+        if (node->right) q.push({node->right, col + 1});
+    }
+    std::vector<std::vector<int>> res;
+    for (auto& [c, vals] : cols) res.push_back(std::move(vals));
+    return res;
+}
+
+TreeNode* deleteBST(TreeNode* root, int key) {
+    if (!root) return nullptr;
+    if (key < root->val) root->left = deleteBST(root->left, key);
+    else if (key > root->val) root->right = deleteBST(root->right, key);
+    else {
+        if (!root->left) { TreeNode* r = root->right; delete root; return r; }
+        if (!root->right) { TreeNode* l = root->left; delete root; return l; }
+        TreeNode* succ = root->right;
+        while (succ->left) succ = succ->left;
+        root->val = succ->val;
+        root->right = deleteBST(root->right, succ->val);
+    }
+    return root;
+}
+
 int main() {
     TreeNode* root = nullptr;
     for (int x : {5, 3, 7, 2, 4, 6, 8}) root = insertBST(root, x);
@@ -159,6 +258,14 @@ int main() {
     std::vector<int> expectedInorder = {2, 3, 4, 5, 6, 7, 8};
     assert(iterativeInorder(root) == expectedInorder);
     assert(morrisInorder(root) == expectedInorder);
+    assert((iterativePreorder(root) == std::vector<int>{5, 3, 2, 4, 7, 6, 8}));
+    assert((iterativePostorder(root) == std::vector<int>{2, 4, 3, 6, 8, 7, 5}));
+    assert((boundaryTraversal(root) == std::vector<int>{5, 3, 2, 4, 6, 8, 7}));
+    assert(verticalOrder(root).size() == 5);
+
+    root = deleteBST(root, 5);
+    assert(isValidBST(root));
+    assert((iterativeInorder(root) == std::vector<int>{2, 3, 4, 6, 7, 8}));
     freeTree(root);
 
     std::vector<std::vector<int>> adj = {
