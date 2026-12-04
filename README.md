@@ -1,15 +1,2278 @@
-# DSA C++ Vault
+<div align="center">
 
-Clean, well-commented C++ implementations of core Data Structures & Algorithms problems with time and space complexity analysis—built for SDE interview preparation.
+# C++ & Data Structures and Algorithms (DSA) Mastery
 
-## Structure
+**Complete C++17/20 & DSA Reference Guide — From Fundamentals to Competitive Programming & Technical Interviews**
 
-| Category | Topics Covered |
-| :--- | :--- |
-| `arrays/` | Two Pointers, Sliding Window, Prefix Sums, Kadane's Algorithm |
-| `searching/` | Binary Search & Search on Answer |
-| `trees-and-graphs/` | BFS, DFS, Level-Order Traversal, Connected Components |
+[![C++17/20](https://img.shields.io/badge/C%2B%2B-17%20%2F%2020-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](https://en.cppreference.com/w/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](./LICENSE)
+[![Modules](https://img.shields.io/badge/Modules-10%20Comprehensive-success?style=for-the-badge)](#table-of-contents)
+[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg?style=for-the-badge)](#how-to-contribute--star)
 
-## Complexity Reference
+*Curated by **Prince Singh** ([`PRINCE7021`](https://github.com/PRINCE7021)) · Repository: [`dsa-cpp-vault`](https://github.com/PRINCE7021/dsa-cpp-vault)*
 
-- All solutions target optimal time and space complexity using C++17 STL (`vector`, `unordered_map`, `queue`, `stack`).
+</div>
+
+---
+
+## Why This Guide?
+
+This repository combines a **single-file, zero-fluff, production-grade C++ & DSA reference** with runnable C++17 implementations ([`arrays/`](./arrays), [`searching/`](./searching), [`trees-and-graphs/`](./trees-and-graphs)) to take you from core C++ mechanics to advanced Competitive Programming and FAANG/SDE technical interviews.
+
+- **How to use for Technical Interviews:** Start with **Module 1** (STL mastery), **Module 3** (Two Pointers, Sliding Window, Binary Search), **Module 5–6** (Lists, Stacks, Trees, Heaps), and **Module 9** (DP Patterns). Use **Module 10** during mock interviews to map problem constraints to optimal patterns in under 60 seconds.
+- **How to use for Competitive Programming:** Focus on **Module 2** (Bit Manipulation & Amortized Complexity), **Module 4** (Modular Arithmetic & Sieve), **Module 7** (DSU, Fenwick, Segment Trees with Lazy Propagation), and **Module 8** (Dijkstra, 0-1 BFS, Tarjan's SCC/Bridges).
+- **Portability Note:** Examples use standard C++17/20 headers (`<iostream>`, `<vector>`, `<algorithm>`, etc.) so every snippet compiles cleanly across **GCC, Clang (macOS), and MSVC**. Competitive programming shortcuts like `#include <bits/stdc++.h>` are noted where applicable.
+
+---
+
+## Master Complexity Comparison Table
+
+| Data Structure / Algorithm | Access / Lookup | Search | Insert | Delete | Space | Key Notes |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Dynamic Array (`std::vector`)** | `O(1)` | `O(N)` | `O(1)`* | `O(N)` | `O(N)` | *Amortized `O(1)` at back; `O(N)` middle |
+| **Linked List (`std::list`)** | `O(N)` | `O(N)` | `O(1)`* | `O(1)`* | `O(N)` | *Given iterator; poor cache locality |
+| **Hash Table (`unordered_map/set`)** | `O(1)` avg | `O(1)` avg | `O(1)` avg | `O(1)` avg | `O(N)` | `O(N)` worst-case under hash collisions |
+| **Balanced BST (`map/set`)** | `O(log N)` | `O(log N)` | `O(log N)` | `O(log N)` | `O(N)` | Red-Black Tree; keeps keys sorted |
+| **Binary Heap (`priority_queue`)** | `O(1)` top | `O(N)` | `O(log N)` | `O(log N)` top | `O(N)` | `O(N)` to heapify an existing array |
+| **Trie (Prefix Tree)** | `O(L)` | `O(L)` | `O(L)` | `O(L)` | `O(N · Σ)` | `L` = word length, `Σ` = alphabet size |
+| **Disjoint Set Union (DSU)** | — | `O(α(N))` | `O(α(N))` | — | `O(N)` | `α(N) <= 4` practically constant |
+| **Fenwick Tree (BIT)** | — | `O(log N)` prefix | `O(log N)` point | — | `O(N)` | Compact, fast prefix sum + point update |
+| **Segment Tree (Lazy)** | — | `O(log N)` range | `O(log N)` range | — | `O(4N)` | Supports arbitrary associative range ops |
+| **Binary Search** | — | `O(log N)` | — | — | `O(1)` | Requires monotonic predicate or sorted array |
+| **BFS / DFS (Graph)** | — | `O(V + E)` | — | — | `O(V)` | Adjacency list representation |
+| **Dijkstra (Binary Heap)** | — | `O((V+E) log V)` | — | — | `O(V + E)` | Non-negative edge weights only |
+
+---
+
+## Table of Contents
+
+- [Why This Guide?](#why-this-guide)
+- [Master Complexity Comparison Table](#master-complexity-comparison-table)
+- [Module 1: Modern C++ Essentials for DSA](#module-1-modern-c-essentials-for-dsa)
+- [Module 2: Complexity Analysis & Bit Manipulation](#module-2-complexity-analysis--bit-manipulation)
+- [Module 3: Arrays, Strings & Core Algorithmic Paradigms](#module-3-arrays-strings--core-algorithmic-paradigms)
+- [Module 4: Recursion, Backtracking & Math for DSA](#module-4-recursion-backtracking--math-for-dsa)
+- [Module 5: Linked Lists, Stacks & Queues](#module-5-linked-lists-stacks--queues)
+- [Module 6: Trees, Binary Search Trees & Heaps](#module-6-trees-binary-search-trees--heaps)
+- [Module 7: Advanced Data Structures](#module-7-advanced-data-structures)
+- [Module 8: Graphs (Basic to Advanced)](#module-8-graphs-basic-to-advanced)
+- [Module 9: Dynamic Programming (DP) Patterns](#module-9-dynamic-programming-dp-patterns)
+- [Module 10: Master Complexity & Pattern Recognition Cheatsheet](#module-10-master-complexity--pattern-recognition-cheatsheet)
+- [How to Contribute & Star](#how-to-contribute--star)
+
+---
+
+## Module 1: Modern C++ Essentials for DSA
+
+Mastering C++ internals prevents subtle TLEs (Time Limit Exceeded), MLEs (Memory Limit Exceeded), and Undefined Behavior (UB) in interviews and contests.
+
+### 1.1 Fast I/O & Competitive Header Setup
+
+Standard C++ streams (`cin`/`cout`) stay synchronized with C's `stdio` (`scanf`/`printf`) by default, and `cin` flushes `cout` before every read. Disabling both cuts I/O time by **5x–10x** on large inputs ($10^5+$ lines).
+
+> [!WARNING]
+> Once `ios::sync_with_stdio(false)` is set, **never** mix `cin`/`cout` with `scanf`/`printf` in the same program. Always use `'\n'` instead of `std::endl` (which forces an expensive buffer flush every line).
+
+```cpp
+#include <iostream>
+// In GCC/CP judges, #include <bits/stdc++.h> includes all standard headers at once.
+// On macOS Clang or MSVC, prefer explicit headers (<vector>, <algorithm>, etc.).
+
+void setupFastIO() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+}
+```
+
+### 1.2 References vs. Pointers & Memory Layout (Stack vs. Heap)
+
+| Feature | Reference (`T&` / `const T&`) | Pointer (`T*`) |
+| :--- | :--- | :--- |
+| **Nullability** | Cannot be null (must bind to valid object) | Can be `nullptr` |
+| **Rebinding** | Bound permanently on initialization | Can be reassigned to point elsewhere |
+| **Arithmetic** | Not allowed | Supports `p + 1`, `p++` (array traversal) |
+| **Primary DSA Use** | Passing `vector`/`string` without copying | Linked lists, trees, raw dynamic memory |
+
+```text
++-------------------------------------------------------+
+|                   PROCESS MEMORY                      |
+|                                                       |
+|  [ Stack ]  (Fast, ~1MB–8MB limit, LIFO)              |
+|    - Local primitives, small fixed arrays, call frames|
+|    - Risk: int a[10000000] inside main() -> Segfault! |
+|                                                       |
+|  [ Heap ]   (Large, dynamic, managed by STL/new)      |
+|    - std::vector, std::string internal buffers        |
+|    - Nodes allocated via `new` / `std::make_unique`   |
+|                                                       |
+|  [ Global / BSS ] (Static storage, zero-initialized)  |
+|    - Large static DP/Sieve arrays in CP               |
++-------------------------------------------------------+
+```
+
+> [!CAUTION]
+> Passing a `vector<int>` by value (`void dfs(vector<int> adj)`) inside a recursion copies the entire array at every call, turning `O(N)` into `O(N^2)`. Always pass read-only containers as `const T&` and mutable state as `T&`.
+
+### 1.3 `const`, `auto`, Structured Bindings, Lambdas & Custom Comparators
+
+Modern C++17/20 makes graph traversals, map iterations, and custom sorting concise without sacrificing performance:
+
+```cpp
+#include <algorithm>
+#include <functional>
+#include <iostream>
+#include <map>
+#include <queue>
+#include <utility>
+#include <vector>
+
+struct Task {
+    int priority;
+    int id;
+};
+
+void modernCppDemo() {
+    // 1. Structured bindings (C++17): unpack pairs, tuples, structs cleanly
+    std::map<std::string, int> freq = {{"apple", 3}, {"banana", 5}};
+    for (const auto& [key, count] : freq) {
+        std::cout << key << ": " << count << '\n';
+    }
+
+    // 2. Custom comparator in std::sort (strict weak ordering: use < or >, NEVER <=)
+    std::vector<Task> tasks = {{2, 101}, {5, 102}, {5, 100}};
+    std::sort(tasks.begin(), tasks.end(), [](const Task& a, const Task& b) {
+        if (a.priority != b.priority) return a.priority > b.priority; // higher priority first
+        return a.id < b.id;                                          // tie-break by smaller id
+    });
+
+    // 3. Custom comparator in priority_queue (NOTE: priority_queue logic is inverted!)
+    // Returns true if `a` has LOWER priority than `b` (i.e., `a` sinks below `b`).
+    auto cmp = [](const Task& a, const Task& b) {
+        return a.priority > b.priority; // Min-heap by priority
+    };
+    std::priority_queue<Task, std::vector<Task>, decltype(cmp)> minHeap(cmp);
+    minHeap.push({2, 101});
+    minHeap.push({1, 102});
+
+    // 4. Recursive lambda using generic self-reference (zero std::function overhead)
+    std::vector<std::vector<int>> adj(4);
+    std::vector<bool> vis(4, false);
+    auto dfs = [&](auto&& self, int u) -> void {
+        vis[u] = true;
+        for (int v : adj[u]) {
+            if (!vis[v]) self(self, v);
+        }
+    };
+    dfs(dfs, 0);
+}
+```
+
+> [!IMPORTANT]
+> **Strict Weak Ordering Rule:** Comparators for `std::sort`, `std::set`, and `std::priority_queue` **must** return `false` when two elements are equal (`cmp(x, x) == false`). Using `<=` or `>=` causes out-of-bounds memory reads and crashes!
+
+### 1.4 Complete C++ STL Cheatsheet
+
+#### Containers Quick Reference
+
+| Container | Header | Underlying Structure | Key Operations & Complexity | Best Use Case |
+| :--- | :--- | :--- | :--- | :--- |
+| `vector<T>` | `<vector>` | Dynamic contiguous array | `push_back` `O(1)`*, `[]` `O(1)`, `insert/erase` `O(N)` | Default sequence container, adjacency lists |
+| `array<T, N>` | `<array>` | Fixed stack array | `[]` `O(1)`, `size()` `O(1)` | Fixed-size tuples (e.g., 26 letters, 4 dirs) |
+| `deque<T>` | `<deque>` | Chunked array blocks | `push/pop_front & back` `O(1)`, `[]` `O(1)` | Sliding window max, 0-1 BFS |
+| `list<T>` | `<list>` | Doubly linked list | `splice/erase(it)` `O(1)` | LRU Cache (`O(1)` node move via iterator) |
+| `stack<T>` | `<stack>` | Adapter (default `deque`) | `push`, `pop`, `top` `O(1)` | Monotonic stack, DFS, expression parsing |
+| `queue<T>` | `<queue>` | Adapter (default `deque`) | `push`, `pop`, `front` `O(1)` | BFS, Kahn's topological sort |
+| `priority_queue<T>` | `<queue>` | Binary heap on `vector` | `top` `O(1)`, `push/pop` `O(log N)` | Dijkstra, Prim's, Top-K, scheduling |
+| `set<T>` / `multiset<T>` | `<set>` | Red-Black Tree | `insert/erase/find/lower_bound` `O(log N)` | Dynamic sorted order, duplicates (`multiset`) |
+| `unordered_set<T>` | `<unordered_set>` | Hash table (chaining) | `insert/erase/find` `O(1)` avg, `O(N)` worst | Fast membership checks |
+| `map<K, V>` | `<map>` | Red-Black Tree | `[]/find/lower_bound` `O(log N)` | Sorted key-value pairs, coordinate compression |
+| `unordered_map<K, V>` | `<unordered_map>` | Hash table | `[]/find` `O(1)` avg, `O(N)` worst | Frequency counting, memoization |
+| `pair<A, B>` / `tuple` | `<utility>` / `<tuple>` | Fixed aggregate | Lexicographical `<` comparison `O(1)` | Coordinates, weighted graph edges |
+
+<details>
+<summary><strong>Deep Dive: STL Min-Heap, Multiset Erase Gotcha, Custom Hash (Anti-Hack) & &lt;algorithm&gt; Utilities</strong></summary>
+
+1. **Min-Heap Shorthand:**
+   ```cpp
+   #include <functional>
+   #include <queue>
+   #include <vector>
+
+   std::priority_queue<int, std::vector<int>, std::greater<int>> minPQ;
+   ```
+2. **`multiset::erase` Gotcha:** Calling `ms.erase(val)` deletes **all** occurrences of `val` in `O(log N + count)`. To delete **one** occurrence:
+   ```cpp
+   #include <set>
+
+   void eraseOne(std::multiset<int>& ms, int val) {
+       if (auto it = ms.find(val); it != ms.end()) {
+           ms.erase(it); // O(log N), removes single element
+       }
+   }
+   ```
+3. **Anti-Hash Collision Protection (`splitmix64`) for `unordered_map`:** Standard `std::hash<long long>` is identity on many GCC/libstdc++ builds, allowing adversarial tests to trigger `O(N^2)`. Wrap keys with a randomized hash:
+   ```cpp
+   #include <chrono>
+   #include <cstdint>
+   #include <unordered_map>
+
+   struct CustomHash {
+       static uint64_t splitmix64(uint64_t x) {
+           x += 0x9e3779b97f4a7c15ULL;
+           x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;
+           x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;
+           return x ^ (x >> 31);
+       }
+       size_t operator()(uint64_t x) const {
+           static const uint64_t FIXED_RANDOM =
+               std::chrono::steady_clock::now().time_since_epoch().count();
+           return splitmix64(x + FIXED_RANDOM);
+       }
+   };
+   // Usage: std::unordered_map<long long, int, CustomHash> safeMap;
+   ```
+4. **Essential `<algorithm>` & `<numeric>` Utilities:**
+   ```cpp
+   #include <algorithm>
+   #include <numeric>
+   #include <vector>
+
+   long long stlAlgorithmsDemo() {
+       std::vector<int> v = {10, 20, 20, 30, 40};
+       // lower_bound: first element >= 20; upper_bound: first element > 20
+       auto lb = std::lower_bound(v.begin(), v.end(), 20); // index 1
+       auto ub = std::upper_bound(v.begin(), v.end(), 20); // index 3
+       int count20 = static_cast<int>(ub - lb);            // 2
+
+       // Accumulate (CAUTION: pass 0LL when sum may exceed INT_MAX!)
+       long long total = std::accumulate(v.begin(), v.end(), 0LL);
+
+       // Permutations (sort first to iterate through all unique permutations)
+       std::vector<int> p = {1, 2, 3};
+       do {
+           // process p
+       } while (std::next_permutation(p.begin(), p.end()));
+       return total + count20;
+   }
+   ```
+
+</details>
+
+---
+
+## Module 2: Complexity Analysis & Bit Manipulation
+
+### 2.1 Asymptotic Notation, Amortized Analysis & Master Theorem
+
+- **Big-$O$ ($f(n) = O(g(n))$):** Asymptotic **upper bound** (worst-case ceiling).
+- **Big-$\Omega$ ($f(n) = \Omega(g(n))$):** Asymptotic **lower bound** (at least this fast/slow).
+- **Big-$\Theta$ ($f(n) = \Theta(g(n))$):** Tight bound (both $O$ and $\Omega$).
+
+**Amortized Analysis** averages the cost of a sequence of operations over the worst-case total cost:
+- `std::vector::push_back`: When capacity doubles ($1, 2, 4, \dots, N$), total copies are $1 + 2 + 4 + \dots + N < 2N$. Thus, $N$ insertions cost $O(N)$ total $\implies O(1)$ amortized per push.
+- **Disjoint Set Union (DSU)** with Path Compression + Union by Size runs in $O(\alpha(N))$ amortized time per operation.
+
+**Master Theorem Intuition:** For recurrences $T(n) = a\,T(n/b) + f(n)$ where $a \ge 1, b > 1$, compare $f(n)$ against the leaf work $n^{\log_b a}$:
+
+| Case | Condition | Result $T(n)$ | Classic Example |
+| :--- | :--- | :--- | :--- |
+| **Case 1 (Leaves dominate)** | $f(n) = O(n^{\log_b a - \epsilon})$ | $\Theta(n^{\log_b a})$ | Karatsuba: $a=3, b=2, f(n)=n \implies \Theta(n^{\log_2 3})$ |
+| **Case 2 (Balanced levels)** | $f(n) = \Theta(n^{\log_b a} \log^k n)$ | $\Theta(n^{\log_b a} \log^{k+1} n)$ | Merge Sort: $a=2, b=2, f(n)=n \implies \Theta(n \log n)$ |
+| **Case 3 (Root dominates)** | $f(n) = \Omega(n^{\log_b a + \epsilon})$ | $\Theta(f(n))$ | Quickselect avg: $T(n) = T(n/2) + n \implies \Theta(n)$ |
+
+### 2.2 Bit Manipulation & Bitmasking
+
+Bit operations execute in a single CPU cycle ($O(1)$). Always prefer `1ULL << k` or `1LL << k` when $k \ge 31$ because shifting a 32-bit signed `1 << 31` is **Undefined Behavior** in C++.
+
+| Operation | Expression | Explanation |
+| :--- | :--- | :--- |
+| Check $k$-th bit | `(x >> k) & 1` | Shifts $k$-th bit to LSB and masks |
+| Set $k$-th bit | `x \| (1ULL << k)` | Turns $k$-th bit ON |
+| Clear $k$-th bit | `x & ~(1ULL << k)` | Turns $k$-th bit OFF |
+| Toggle $k$-th bit | `x ^ (1ULL << k)` | Flips $k$-th bit |
+| Clear lowest set bit | `x & (x - 1)` | Core of Brian Kernighan's popcount |
+| Isolate lowest set bit | `x & -x` | Core of Fenwick Tree (BIT) |
+| Check power of 2 | `x > 0 && (x & (x - 1)) == 0` | Only 1 bit set in positive integer |
+| Swap without temp | `a ^= b; b ^= a; a ^= b;` | Only if `&a != &b` (fails if aliased!) |
+
+```cpp
+#include <vector>
+
+// Brian Kernighan's Algorithm: counts set bits in O(number of set bits)
+int countSetBits(unsigned int x) {
+    int count = 0;
+    while (x) {
+        x &= (x - 1); // drops the lowest set bit
+        ++count;
+    }
+    return count;
+}
+
+// XOR Trick: every element appears twice except one. Time: O(N), Space: O(1)
+int singleNumber(const std::vector<int>& nums) {
+    int ans = 0;
+    for (int x : nums) ans ^= x; // x ^ x == 0, x ^ 0 == x
+    return ans;
+}
+
+// Bitmasking Subsets: generates all 2^N subsets. Time: O(N * 2^N)
+std::vector<std::vector<int>> generateSubsets(const std::vector<int>& nums) {
+    int n = static_cast<int>(nums.size());
+    std::vector<std::vector<int>> res;
+    res.reserve(1 << n);
+    for (int mask = 0; mask < (1 << n); ++mask) {
+        std::vector<int> subset;
+        for (int i = 0; i < n; ++i) {
+            if (mask & (1 << i)) subset.push_back(nums[i]);
+        }
+        res.push_back(std::move(subset));
+    }
+    return res;
+}
+```
+
+---
+
+## Module 3: Arrays, Strings & Core Algorithmic Paradigms
+
+### 3.1 Prefix Sums (1D & 2D), Kadane's, Dutch National Flag & Boyer-Moore
+
+#### 1D & 2D Prefix Sums
+Precompute cumulative sums so any subarray/submatrix sum query answers in **$O(1)$**.
+
+```text
+2D Prefix Sum Inclusion-Exclusion:
+  pref[r][c] = grid[r-1][c-1] + pref[r-1][c] + pref[r][c-1] - pref[r-1][c-1]
+  Query (r1, c1) to (r2, c2) [0-indexed inclusive]:
+  sum = pref[r2+1][c2+1] - pref[r1][c2+1] - pref[r2+1][c1] + pref[r1][c1]
+```
+
+```cpp
+#include <algorithm>
+#include <vector>
+
+// 2D Prefix Sum structure: Build O(R*C), Query O(1)
+struct PrefixSum2D {
+    std::vector<std::vector<long long>> pref;
+
+    explicit PrefixSum2D(const std::vector<std::vector<int>>& grid) {
+        int R = static_cast<int>(grid.size());
+        int C = R ? static_cast<int>(grid[0].size()) : 0;
+        pref.assign(R + 1, std::vector<long long>(C + 1, 0));
+        for (int r = 1; r <= R; ++r) {
+            for (int c = 1; c <= C; ++c) {
+                pref[r][c] = grid[r - 1][c - 1]
+                           + pref[r - 1][c]
+                           + pref[r][c - 1]
+                           - pref[r - 1][c - 1];
+            }
+        }
+    }
+
+    long long query(int r1, int c1, int r2, int c2) const {
+        return pref[r2 + 1][c2 + 1] - pref[r1][c2 + 1] - pref[r2 + 1][c1] + pref[r1][c1];
+    }
+};
+```
+
+#### Kadane's Algorithm, Dutch National Flag & Boyer-Moore Majority Vote
+
+> [!WARNING]
+> **Edge Cases:**
+> 1. **Kadane's:** Initializing `best = 0` fails when all numbers are negative! Initialize `best = nums[0]` and `cur = nums[0]`.
+> 2. **Boyer-Moore:** If a majority element (`> N/2` occurrences) is *not* guaranteed to exist, you **must** run a second `O(N)` pass to verify the candidate's actual count.
+
+```cpp
+#include <algorithm>
+#include <utility>
+#include <vector>
+
+// Kadane's Algorithm: Max Subarray Sum. Time: O(N), Space: O(1)
+long long maxSubarraySum(const std::vector<int>& nums) {
+    long long cur = nums[0], best = nums[0];
+    for (size_t i = 1; i < nums.size(); ++i) {
+        cur = std::max<long long>(nums[i], cur + nums[i]);
+        best = std::max(best, cur);
+    }
+    return best;
+}
+
+// Dutch National Flag: Sort 0s, 1s, 2s in-place. Time: O(N), Space: O(1)
+// Invariant: [0..low-1]=0, [low..mid-1]=1, [mid..high]=unknown, [high+1..n-1]=2
+void sortColors(std::vector<int>& nums) {
+    int low = 0, mid = 0, high = static_cast<int>(nums.size()) - 1;
+    while (mid <= high) {
+        if (nums[mid] == 0) {
+            std::swap(nums[low++], nums[mid++]);
+        } else if (nums[mid] == 1) {
+            ++mid;
+        } else {
+            std::swap(nums[mid], nums[high--]); // Do NOT increment mid; swapped element is unseen
+        }
+    }
+}
+
+// Boyer-Moore Majority Vote (> N/2). Time: O(N), Space: O(1)
+int majorityElement(const std::vector<int>& nums) {
+    int candidate = 0, votes = 0;
+    for (int x : nums) {
+        if (votes == 0) candidate = x;
+        votes += (x == candidate) ? 1 : -1;
+    }
+    // Verification pass (required if existence isn't guaranteed)
+    int freq = 0;
+    for (int x : nums) if (x == candidate) ++freq;
+    return (freq > static_cast<int>(nums.size()) / 2) ? candidate : -1;
+}
+```
+
+### 3.2 Two Pointers & Sliding Window
+
+```text
+Converging Two Pointers (Sorted Two Sum):
+  [ 1,  3,  5,  8,  12 ]
+    ^                ^
+   left            right   (sum = 13 > target? right-- : left++)
+
+Variable Sliding Window (Longest Subarray with Condition):
+  [ a,  b, [c,  d,  e], f ]
+            ^       ^
+          left    right    (expand right; while invalid, shrink left++)
+```
+
+```cpp
+#include <algorithm>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+// Fixed-Size Sliding Window: Max sum of subarray of size k. Time: O(N), Space: O(1)
+long long maxSumFixedWindow(const std::vector<int>& nums, int k) {
+    long long windowSum = 0, best = 0;
+    for (int i = 0; i < static_cast<int>(nums.size()); ++i) {
+        windowSum += nums[i];
+        if (i >= k) windowSum -= nums[i - k];
+        if (i >= k - 1) best = (i == k - 1) ? windowSum : std::max(best, windowSum);
+    }
+    return best;
+}
+
+// Variable Sliding Window: Longest substring without repeating chars. Time: O(N), Space: O(1)
+int lengthOfLongestSubstring(const std::string& s) {
+    std::vector<int> lastSeen(256, -1);
+    int left = 0, best = 0;
+    for (int right = 0; right < static_cast<int>(s.size()); ++right) {
+        unsigned char ch = static_cast<unsigned char>(s[right]);
+        if (lastSeen[ch] >= left) {
+            left = lastSeen[ch] + 1;
+        }
+        lastSeen[ch] = right;
+        best = std::max(best, right - left + 1);
+    }
+    return best;
+}
+```
+
+### 3.3 Binary Search & Binary Search on Answer
+
+Whenever a predicate `can(x)` is **monotonic** (`false, false, ..., true, true` or vice versa), you can binary search the answer space in $O(\log(\text{Range}) \cdot \text{Cost}(\text{can}))$.
+
+> [!TIP]
+> Always compute `mid = lo + (hi - lo) / 2` to prevent signed integer overflow when `lo + hi > INT_MAX`.
+
+```cpp
+#include <algorithm>
+#include <numeric>
+#include <vector>
+
+// Standard Binary Search + Lower Bound. Time: O(log N), Space: O(1)
+int lowerBound(const std::vector<int>& nums, int target) {
+    int lo = 0, hi = static_cast<int>(nums.size()); // [lo, hi) half-open
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] >= target) hi = mid;
+        else lo = mid + 1;
+    }
+    return lo;
+}
+
+// Binary Search on Answer Template (e.g., Ship Packages Within D Days)
+// Monotonicity: if capacity `cap` works, any capacity > `cap` also works.
+int minShipCapacity(const std::vector<int>& weights, int days) {
+    int lo = *std::max_element(weights.begin(), weights.end());
+    int hi = std::accumulate(weights.begin(), weights.end(), 0);
+
+    auto canShip = [&](int cap) -> bool {
+        int usedDays = 1, curLoad = 0;
+        for (int w : weights) {
+            if (curLoad + w > cap) {
+                ++usedDays;
+                curLoad = 0;
+            }
+            curLoad += w;
+        }
+        return usedDays <= days;
+    };
+
+    int ans = hi;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (canShip(mid)) {
+            ans = mid;
+            hi = mid - 1; // try smaller capacity
+        } else {
+            lo = mid + 1;
+        }
+    }
+    return ans;
+}
+```
+
+### 3.4 Sorting Algorithms & String Matching (KMP & Rabin-Karp)
+
+#### Sorting Comparison Table
+
+| Algorithm | Best | Average | Worst | Space | Stable? | Notes |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Merge Sort** | $O(N \log N)$ | $O(N \log N)$ | $O(N \log N)$ | $O(N)$ | Yes | Ideal for linked lists & inversion count |
+| **Quick Sort** | $O(N \log N)$ | $O(N \log N)$ | $O(N^2)$ | $O(\log N)$ | No | Fastest in practice (cache-friendly); randomize pivot |
+| **Heap Sort** | $O(N \log N)$ | $O(N \log N)$ | $O(N \log N)$ | $O(1)$ | No | Used in `std::sort` fallback (Introsort) |
+| **Counting Sort** | $O(N + K)$ | $O(N + K)$ | $O(N + K)$ | $O(K)$ | Yes | Non-comparison; great when range $K$ is small |
+| **Radix Sort** | $O(d(N + B))$ | $O(d(N + B))$ | $O(d(N + B))$ | $O(N + B)$ | Yes | Sorts 32/64-bit ints in linear passes ($d$ digits) |
+
+<details>
+<summary><strong>Code: Merge Sort & Randomized Quick Sort</strong></summary>
+
+```cpp
+#include <cstdlib>
+#include <utility>
+#include <vector>
+
+void mergeSort(std::vector<int>& a, int l, int r, std::vector<int>& tmp) {
+    if (l >= r) return;
+    int m = l + (r - l) / 2;
+    mergeSort(a, l, m, tmp);
+    mergeSort(a, m + 1, r, tmp);
+    int i = l, j = m + 1, k = l;
+    while (i <= m && j <= r) tmp[k++] = (a[i] <= a[j]) ? a[i++] : a[j++];
+    while (i <= m) tmp[k++] = a[i++];
+    while (j <= r) tmp[k++] = a[j++];
+    for (int p = l; p <= r; ++p) a[p] = tmp[p];
+}
+
+int partition(std::vector<int>& a, int l, int r) {
+    int pivotIdx = l + std::rand() % (r - l + 1);
+    std::swap(a[pivotIdx], a[r]);
+    int pivot = a[r], i = l;
+    for (int j = l; j < r; ++j) {
+        if (a[j] < pivot) std::swap(a[i++], a[j]);
+    }
+    std::swap(a[i], a[r]);
+    return i;
+}
+
+void quickSort(std::vector<int>& a, int l, int r) {
+    if (l >= r) return;
+    int p = partition(a, l, r);
+    quickSort(a, l, p - 1);
+    quickSort(a, p + 1, r);
+}
+```
+
+</details>
+
+#### String Matching: KMP & Rabin-Karp
+
+- **KMP (Knuth-Morris-Pratt):** Builds the Longest Prefix Suffix (`lps`) array in $O(M)$ so the text pointer **never moves backward**. Total time: **$O(N + M)$** deterministic.
+- **Rabin-Karp:** Uses a **rolling hash** to compare pattern and window hashes in $O(1)$, verifying character-by-character only on hash match. Average: **$O(N + M)$**, worst-case $O(NM)$ on hash collisions (mitigate with double hashing).
+
+```cpp
+#include <string>
+#include <vector>
+
+// KMP Algorithm: returns all 0-indexed match start positions. Time: O(N + M), Space: O(M)
+std::vector<int> kmpSearch(const std::string& text, const std::string& pat) {
+    int n = static_cast<int>(text.size()), m = static_cast<int>(pat.size());
+    if (m == 0 || m > n) return {};
+
+    std::vector<int> lps(m, 0);
+    for (int i = 1, len = 0; i < m; ) {
+        if (pat[i] == pat[len]) {
+            lps[i++] = ++len;
+        } else if (len > 0) {
+            len = lps[len - 1];
+        } else {
+            lps[i++] = 0;
+        }
+    }
+
+    std::vector<int> matches;
+    for (int i = 0, j = 0; i < n; ) {
+        if (text[i] == pat[j]) {
+            ++i; ++j;
+            if (j == m) {
+                matches.push_back(i - m);
+                j = lps[j - 1];
+            }
+        } else if (j > 0) {
+            j = lps[j - 1];
+        } else {
+            ++i;
+        }
+    }
+    return matches;
+}
+
+// Rabin-Karp Rolling Hash Search. Avg Time: O(N + M), Space: O(1)
+std::vector<int> rabinKarp(const std::string& text, const std::string& pat) {
+    int n = static_cast<int>(text.size()), m = static_cast<int>(pat.size());
+    if (m == 0 || m > n) return {};
+
+    constexpr long long BASE = 31;
+    constexpr long long MOD = 1'000'000'007LL;
+
+    long long patHash = 0, winHash = 0, power = 1;
+    for (int i = 0; i < m - 1; ++i) power = (power * BASE) % MOD;
+
+    for (int i = 0; i < m; ++i) {
+        patHash = (patHash * BASE + (pat[i] - 'a' + 1)) % MOD;
+        winHash = (winHash * BASE + (text[i] - 'a' + 1)) % MOD;
+    }
+
+    std::vector<int> matches;
+    for (int i = 0; i <= n - m; ++i) {
+        if (patHash == winHash && text.compare(i, m, pat) == 0) {
+            matches.push_back(i);
+        }
+        if (i < n - m) {
+            winHash = (winHash - (text[i] - 'a' + 1) * power % MOD + MOD) % MOD;
+            winHash = (winHash * BASE + (text[i + m] - 'a' + 1)) % MOD;
+        }
+    }
+    return matches;
+}
+```
+
+---
+
+## Module 4: Recursion, Backtracking & Math for DSA
+
+### 4.1 Backtracking State-Space Modeling
+
+Every backtracking algorithm follows the **Choose $\rightarrow$ Explore $\rightarrow$ Unchoose** blueprint on an implicit recursion tree.
+
+```mermaid
+flowchart TD
+    Root["[] (idx=0)"] -->|"Include 1"| A["[1] (idx=1)"]
+    Root -->|"Skip 1"| B["[] (idx=1)"]
+    A -->|"Include 2"| C["[1,2]"]
+    A -->|"Skip 2"| D["[1]"]
+    B -->|"Include 2"| E["[2]"]
+    B -->|"Skip 2"| F["[]"]
+```
+
+```cpp
+#include <algorithm>
+#include <string>
+#include <vector>
+
+// 1. Subsets (Power Set). Time: O(N * 2^N), Space: O(N) recursion
+void subsetsDfs(int idx, const std::vector<int>& nums,
+                std::vector<int>& cur, std::vector<std::vector<int>>& res) {
+    if (idx == static_cast<int>(nums.size())) {
+        res.push_back(cur);
+        return;
+    }
+    cur.push_back(nums[idx]);                  // Choose
+    subsetsDfs(idx + 1, nums, cur, res);       // Explore
+    cur.pop_back();                            // Unchoose
+    subsetsDfs(idx + 1, nums, cur, res);       // Skip
+}
+
+// 2. Permutations. Time: O(N * N!), Space: O(N)
+void permuteDfs(int idx, std::vector<int>& nums, std::vector<std::vector<int>>& res) {
+    if (idx == static_cast<int>(nums.size())) {
+        res.push_back(nums);
+        return;
+    }
+    for (int i = idx; i < static_cast<int>(nums.size()); ++i) {
+        std::swap(nums[idx], nums[i]);
+        permuteDfs(idx + 1, nums, res);
+        std::swap(nums[idx], nums[i]);
+    }
+}
+
+// 3. Combination Sum (Unlimited reuse of elements). Time: Exponential
+void combSumDfs(int idx, int target, const std::vector<int>& cand,
+                std::vector<int>& cur, std::vector<std::vector<int>>& res) {
+    if (target == 0) {
+        res.push_back(cur);
+        return;
+    }
+    for (int i = idx; i < static_cast<int>(cand.size()); ++i) {
+        if (cand[i] > target) break; // Prune when sorted
+        cur.push_back(cand[i]);
+        combSumDfs(i, target - cand[i], cand, cur, res); // `i` allows reuse
+        cur.pop_back();
+    }
+}
+
+// 4. N-Queens using O(1) bitmask/boolean diagonal checks. Time: O(N!)
+void solveNQueensDfs(int r, int n, std::vector<std::string>& board,
+                     std::vector<bool>& col, std::vector<bool>& diag1,
+                     std::vector<bool>& diag2, std::vector<std::vector<std::string>>& res) {
+    if (r == n) {
+        res.push_back(board);
+        return;
+    }
+    for (int c = 0; c < n; ++c) {
+        if (col[c] || diag1[r - c + n - 1] || diag2[r + c]) continue;
+        col[c] = diag1[r - c + n - 1] = diag2[r + c] = true;
+        board[r][c] = 'Q';
+        solveNQueensDfs(r + 1, n, board, col, diag1, diag2, res);
+        board[r][c] = '.';
+        col[c] = diag1[r - c + n - 1] = diag2[r + c] = false;
+    }
+}
+
+// 5. Sudoku Solver. Time: O(9^(empty cells)) worst-case with heavy pruning
+bool solveSudoku(std::vector<std::vector<char>>& board) {
+    for (int r = 0; r < 9; ++r) {
+        for (int c = 0; c < 9; ++c) {
+            if (board[r][c] != '.') continue;
+            for (char ch = '1'; ch <= '9'; ++ch) {
+                bool valid = true;
+                for (int k = 0; k < 9; ++k) {
+                    if (board[r][k] == ch || board[k][c] == ch ||
+                        board[3 * (r / 3) + k / 3][3 * (c / 3) + k % 3] == ch) {
+                        valid = false;
+                        break;
+                    }
+                }
+                if (valid) {
+                    board[r][c] = ch;
+                    if (solveSudoku(board)) return true;
+                    board[r][c] = '.';
+                }
+            }
+            return false; // No digit works here -> backtrack
+        }
+    }
+    return true;
+}
+```
+
+### 4.2 Number Theory & Modular Arithmetic
+
+- **Sieve of Eratosthenes:** Marks composites starting from $p^2$. Time: **$O(N \log \log N)$**, Space: $O(N)$.
+- **Euclidean GCD / LCM:** $\gcd(a, b) = \gcd(b, a \bmod b)$ in **$O(\log \min(a, b))$**. Compute `lcm(a, b)` as `(a / gcd(a, b)) * b` to avoid overflow!
+- **Modular Exponentiation & Inverse:** Compute $a^e \bmod M$ in **$O(\log e)$**. When $M$ is prime, Fermat's Little Theorem gives $a^{-1} \equiv a^{M-2} \pmod M$.
+
+```cpp
+#include <utility>
+#include <vector>
+
+// Sieve of Eratosthenes: returns isPrime[0..n]. Time: O(N log log N)
+std::vector<bool> sieve(int n) {
+    std::vector<bool> isPrime(n + 1, true);
+    if (n >= 0) isPrime[0] = false;
+    if (n >= 1) isPrime[1] = false;
+    for (long long p = 2; p * p <= n; ++p) {
+        if (isPrime[p]) {
+            for (long long mult = p * p; mult <= n; mult += p) {
+                isPrime[mult] = false;
+            }
+        }
+    }
+    return isPrime;
+}
+
+long long gcd(long long a, long long b) {
+    while (b != 0) {
+        a %= b;
+        std::swap(a, b);
+    }
+    return a;
+}
+
+long long lcm(long long a, long long b) {
+    if (a == 0 || b == 0) return 0;
+    return (a / gcd(a, b)) * b; // Divide first to prevent overflow
+}
+
+long long modPow(long long base, long long exp, long long mod) {
+    long long res = 1;
+    base %= mod;
+    while (exp > 0) {
+        if (exp & 1) res = (res * base) % mod;
+        base = (base * base) % mod;
+        exp >>= 1;
+    }
+    return res;
+}
+
+// Works when mod is prime and gcd(a, mod) == 1
+long long modInverse(long long a, long long mod) {
+    return modPow(a, mod - 2, mod);
+}
+```
+
+---
+
+## Module 5: Linked Lists, Stacks & Queues
+
+### 5.1 Singly, Doubly, Circular Linked Lists & Core Algorithms
+
+- **Singly Linked List:** Each node holds `{val, next}`. Tail points to `nullptr`.
+- **Doubly Linked List:** Each node holds `{val, prev, next}`. Supports $O(1)$ deletion given the node pointer (backbone of LRU Cache).
+- **Circular Linked List:** Tail's `next` points back to `head` (useful in round-robin scheduling).
+
+```text
+Floyd's Cycle Detection (Tortoise & Hare):
+  Head ----(L)----> Cycle Entry ----(x)----> Meeting Point
+                         ^                        |
+                         +-------(C - x)----------+
+  Distance(Hare) = 2 * Distance(Tortoise)  ==>  L + x = k*C  ==>  L = k*C - x
+  Reset slow = head; move slow & fast 1 step at a time -> they meet at Cycle Entry!
+```
+
+```cpp
+#include <list>
+#include <unordered_map>
+#include <utility>
+
+struct ListNode {
+    int val;
+    ListNode* next;
+    explicit ListNode(int v) : val(v), next(nullptr) {}
+};
+
+// 1. Iterative Reversal. Time: O(N), Space: O(1)
+ListNode* reverseList(ListNode* head) {
+    ListNode *prev = nullptr, *cur = head;
+    while (cur) {
+        ListNode* nxt = cur->next;
+        cur->next = prev;
+        prev = cur;
+        cur = nxt;
+    }
+    return prev;
+}
+
+// 2. Floyd's Cycle Detection & Entry Node. Time: O(N), Space: O(1)
+ListNode* detectCycle(ListNode* head) {
+    ListNode *slow = head, *fast = head;
+    while (fast && fast->next) {
+        slow = slow->next;
+        fast = fast->next->next;
+        if (slow == fast) {
+            slow = head;
+            while (slow != fast) {
+                slow = slow->next;
+                fast = fast->next;
+            }
+            return slow;
+        }
+    }
+    return nullptr;
+}
+
+// 3. Merge Sort on Linked List. Time: O(N log N), Space: O(log N) stack
+ListNode* mergeLists(ListNode* a, ListNode* b) {
+    ListNode dummy(0);
+    ListNode* tail = &dummy;
+    while (a && b) {
+        if (a->val <= b->val) { tail->next = a; a = a->next; }
+        else { tail->next = b; b = b->next; }
+        tail = tail->next;
+    }
+    tail->next = a ? a : b;
+    return dummy.next;
+}
+
+ListNode* sortList(ListNode* head) {
+    if (!head || !head->next) return head;
+    ListNode *slow = head, *fast = head->next;
+    while (fast && fast->next) {
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+    ListNode* mid = slow->next;
+    slow->next = nullptr;
+    return mergeLists(sortList(head), sortList(mid));
+}
+
+// 4. LRU Cache: O(1) get & put using std::list (doubly linked) + unordered_map
+class LRUCache {
+    int capacity_;
+    std::list<std::pair<int, int>> cache_; // front = MRU, back = LRU
+    std::unordered_map<int, std::list<std::pair<int, int>>::iterator> pos_;
+
+public:
+    explicit LRUCache(int capacity) : capacity_(capacity) {}
+
+    int get(int key) {
+        auto it = pos_.find(key);
+        if (it == pos_.end()) return -1;
+        cache_.splice(cache_.begin(), cache_, it->second); // O(1) move to front
+        return it->second->second;
+    }
+
+    void put(int key, int value) {
+        auto it = pos_.find(key);
+        if (it != pos_.end()) {
+            it->second->second = value;
+            cache_.splice(cache_.begin(), cache_, it->second);
+            return;
+        }
+        if (static_cast<int>(cache_.size()) == capacity_) {
+            pos_.erase(cache_.back().first);
+            cache_.pop_back();
+        }
+        cache_.emplace_front(key, value);
+        pos_[key] = cache_.begin();
+    }
+};
+```
+
+### 5.2 Monotonic Stack, Monotonic Queue & Infix-to-Postfix
+
+- **Monotonic Stack:** Maintains elements in strictly increasing or decreasing order. Every element is pushed and popped **at most once** $\implies$ **$O(N)$ total time**.
+- **Monotonic Deque:** Maintains candidate maxima/minima for a sliding window in **$O(N)$ total time**.
+
+```cpp
+#include <algorithm>
+#include <cctype>
+#include <deque>
+#include <stack>
+#include <string>
+#include <vector>
+
+// 1. Next Greater Element to the Right. Time: O(N), Space: O(N)
+std::vector<int> nextGreaterElement(const std::vector<int>& nums) {
+    int n = static_cast<int>(nums.size());
+    std::vector<int> res(n, -1);
+    std::stack<int> st; // stores indices in decreasing value order
+    for (int i = 0; i < n; ++i) {
+        while (!st.empty() && nums[st.top()] < nums[i]) {
+            res[st.top()] = nums[i];
+            st.pop();
+        }
+        st.push(i);
+    }
+    return res;
+}
+
+// 2. Largest Rectangle in Histogram. Time: O(N), Space: O(N)
+int largestRectangleArea(const std::vector<int>& heights) {
+    int n = static_cast<int>(heights.size());
+    std::stack<int> st; // increasing stack of indices
+    int maxArea = 0;
+    for (int i = 0; i <= n; ++i) {
+        int curH = (i == n) ? 0 : heights[i]; // sentinel 0 flushes remaining bars
+        while (!st.empty() && heights[st.top()] >= curH) {
+            int h = heights[st.top()];
+            st.pop();
+            int width = st.empty() ? i : (i - st.top() - 1);
+            maxArea = std::max(maxArea, h * width);
+        }
+        st.push(i);
+    }
+    return maxArea;
+}
+
+// 3. Sliding Window Maximum (Monotonic Deque). Time: O(N), Space: O(K)
+std::vector<int> maxSlidingWindow(const std::vector<int>& nums, int k) {
+    std::deque<int> dq; // indices in decreasing value order
+    std::vector<int> res;
+    for (int i = 0; i < static_cast<int>(nums.size()); ++i) {
+        if (!dq.empty() && dq.front() <= i - k) dq.pop_front();
+        while (!dq.empty() && nums[dq.back()] <= nums[i]) dq.pop_back();
+        dq.push_back(i);
+        if (i >= k - 1) res.push_back(nums[dq.front()]);
+    }
+    return res;
+}
+
+// 4. Infix to Postfix (Shunting-Yard) & Postfix Evaluation. Time: O(N), Space: O(N)
+int precedence(char op) {
+    if (op == '^') return 3;
+    if (op == '*' || op == '/') return 2;
+    if (op == '+' || op == '-') return 1;
+    return 0;
+}
+
+std::string infixToPostfix(const std::string& expr) {
+    std::stack<char> ops;
+    std::string out;
+    for (char ch : expr) {
+        if (std::isspace(static_cast<unsigned char>(ch))) continue;
+        if (std::isalnum(static_cast<unsigned char>(ch))) {
+            out.push_back(ch);
+        } else if (ch == '(') {
+            ops.push(ch);
+        } else if (ch == ')') {
+            while (!ops.empty() && ops.top() != '(') {
+                out.push_back(ops.top());
+                ops.pop();
+            }
+            if (!ops.empty()) ops.pop();
+        } else {
+            while (!ops.empty() && ops.top() != '(' &&
+                   (precedence(ops.top()) > precedence(ch) ||
+                    (precedence(ops.top()) == precedence(ch) && ch != '^'))) {
+                out.push_back(ops.top());
+                ops.pop();
+            }
+            ops.push(ch);
+        }
+    }
+    while (!ops.empty()) { out.push_back(ops.top()); ops.pop(); }
+    return out;
+}
+
+int evalPostfix(const std::string& postfix) {
+    std::stack<int> st;
+    for (char ch : postfix) {
+        if (std::isdigit(static_cast<unsigned char>(ch))) {
+            st.push(ch - '0');
+        } else {
+            int b = st.top(); st.pop();
+            int a = st.top(); st.pop();
+            if (ch == '+') st.push(a + b);
+            else if (ch == '-') st.push(a - b);
+            else if (ch == '*') st.push(a * b);
+            else if (ch == '/') st.push(a / b);
+        }
+    }
+    return st.top();
+}
+```
+
+---
+
+## Module 6: Trees, Binary Search Trees & Heaps
+
+### 6.1 Binary Tree Traversals (Recursive, Iterative & Morris $O(1)$ Space)
+
+- **Recursive:** Cleanest, $O(H)$ stack space (risks stack overflow on skewed trees with $N = 10^5$).
+- **Iterative:** Uses explicit `std::stack<TreeNode*>`, $O(H)$ heap space.
+- **Morris Traversal:** Temporarily threads each node's **inorder predecessor** back to the current node, achieving **$O(N)$ time and $O(1)$ auxiliary space** while restoring the original tree structure.
+
+```cpp
+#include <algorithm>
+#include <climits>
+#include <map>
+#include <queue>
+#include <stack>
+#include <utility>
+#include <vector>
+
+struct TreeNode {
+    int val;
+    TreeNode *left, *right;
+    explicit TreeNode(int v) : val(v), left(nullptr), right(nullptr) {}
+};
+
+// 1. Iterative Preorder, Inorder, Postorder. Time: O(N), Space: O(H)
+std::vector<int> iterativeInorder(TreeNode* root) {
+    std::vector<int> res;
+    std::stack<TreeNode*> st;
+    TreeNode* cur = root;
+    while (cur || !st.empty()) {
+        while (cur) { st.push(cur); cur = cur->left; }
+        cur = st.top(); st.pop();
+        res.push_back(cur->val);
+        cur = cur->right;
+    }
+    return res;
+}
+
+std::vector<int> iterativePreorder(TreeNode* root) {
+    if (!root) return {};
+    std::vector<int> res;
+    std::stack<TreeNode*> st;
+    st.push(root);
+    while (!st.empty()) {
+        TreeNode* cur = st.top(); st.pop();
+        res.push_back(cur->val);
+        if (cur->right) st.push(cur->right); // push right first so left is processed first
+        if (cur->left) st.push(cur->left);
+    }
+    return res;
+}
+
+std::vector<int> iterativePostorder(TreeNode* root) {
+    if (!root) return {};
+    std::vector<int> res;
+    std::stack<TreeNode*> st;
+    st.push(root);
+    while (!st.empty()) {
+        TreeNode* cur = st.top(); st.pop();
+        res.push_back(cur->val);
+        if (cur->left) st.push(cur->left);
+        if (cur->right) st.push(cur->right);
+    }
+    std::reverse(res.begin(), res.end()); // Root-Right-Left reversed == Left-Right-Root
+    return res;
+}
+
+// 2. Morris Inorder Traversal. Time: O(N), Space: O(1)
+std::vector<int> morrisInorder(TreeNode* root) {
+    std::vector<int> res;
+    TreeNode* cur = root;
+    while (cur) {
+        if (!cur->left) {
+            res.push_back(cur->val);
+            cur = cur->right;
+        } else {
+            TreeNode* pred = cur->left;
+            while (pred->right && pred->right != cur) pred = pred->right;
+            if (!pred->right) {
+                pred->right = cur; // Create temporary thread
+                cur = cur->left;
+            } else {
+                pred->right = nullptr; // Restore tree
+                res.push_back(cur->val);
+                cur = cur->right;
+            }
+        }
+    }
+    return res;
+}
+```
+
+### 6.2 Diameter, LCA (Recursive & Binary Lifting), Boundary & Vertical Order
+
+```cpp
+// Diameter of Binary Tree (longest path in edges). Time: O(N), Space: O(H)
+int diameterHelper(TreeNode* node, int& best) {
+    if (!node) return 0;
+    int lh = diameterHelper(node->left, best);
+    int rh = diameterHelper(node->right, best);
+    best = std::max(best, lh + rh);
+    return 1 + std::max(lh, rh);
+}
+
+int diameterOfBinaryTree(TreeNode* root) {
+    int best = 0;
+    diameterHelper(root, best);
+    return best;
+}
+
+// Recursive LCA in Binary Tree. Time: O(N), Space: O(H)
+TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
+    if (!root || root == p || root == q) return root;
+    TreeNode* left = lowestCommonAncestor(root->left, p, q);
+    TreeNode* right = lowestCommonAncestor(root->right, p, q);
+    if (left && right) return root;
+    return left ? left : right;
+}
+
+// Boundary Traversal (Anti-clockwise: Root -> Left Boundary -> Leaves -> Right Boundary reversed)
+bool isLeaf(TreeNode* node) { return node && !node->left && !node->right; }
+
+void addLeftBoundary(TreeNode* root, std::vector<int>& res) {
+    TreeNode* cur = root->left;
+    while (cur) {
+        if (!isLeaf(cur)) res.push_back(cur->val);
+        cur = cur->left ? cur->left : cur->right;
+    }
+}
+
+void addLeaves(TreeNode* root, std::vector<int>& res) {
+    if (!root) return;
+    if (isLeaf(root)) { res.push_back(root->val); return; }
+    addLeaves(root->left, res);
+    addLeaves(root->right, res);
+}
+
+void addRightBoundary(TreeNode* root, std::vector<int>& res) {
+    std::vector<int> tmp;
+    TreeNode* cur = root->right;
+    while (cur) {
+        if (!isLeaf(cur)) tmp.push_back(cur->val);
+        cur = cur->right ? cur->right : cur->left;
+    }
+    for (int i = static_cast<int>(tmp.size()) - 1; i >= 0; --i) res.push_back(tmp[i]);
+}
+
+std::vector<int> boundaryTraversal(TreeNode* root) {
+    if (!root) return {};
+    std::vector<int> res;
+    if (!isLeaf(root)) res.push_back(root->val);
+    addLeftBoundary(root, res);
+    addLeaves(root, res);
+    addRightBoundary(root, res);
+    return res;
+}
+
+// Vertical Order Traversal: BFS tracking (col, row). Time: O(N log N)
+std::vector<std::vector<int>> verticalOrder(TreeNode* root) {
+    if (!root) return {};
+    std::map<int, std::vector<int>> cols;
+    std::queue<std::pair<TreeNode*, int>> q;
+    q.push({root, 0});
+    while (!q.empty()) {
+        auto [node, col] = q.front();
+        q.pop();
+        cols[col].push_back(node->val);
+        if (node->left) q.push({node->left, col - 1});
+        if (node->right) q.push({node->right, col + 1});
+    }
+    std::vector<std::vector<int>> res;
+    for (auto& [c, vals] : cols) res.push_back(std::move(vals));
+    return res;
+}
+```
+
+<details>
+<summary><strong>Deep Dive: Binary Lifting for O(log N) LCA Queries on General Trees</strong></summary>
+
+When answering $Q$ LCA queries on a static tree of $N$ nodes, precompute `up[u][k]` = the $2^k$-th ancestor of node `u`.
+- **Preprocessing:** $O(N \log N)$ time & space.
+- **Query:** $O(\log N)$ per LCA call.
+
+```cpp
+#include <algorithm>
+#include <vector>
+
+class BinaryLiftingLCA {
+    int LOG_;
+    std::vector<std::vector<int>> up_;
+    std::vector<int> depth_;
+
+    void dfs(int u, int p, int d, const std::vector<std::vector<int>>& adj) {
+        up_[u][0] = p;
+        depth_[u] = d;
+        for (int k = 1; k < LOG_; ++k) {
+            up_[u][k] = (up_[u][k - 1] == -1) ? -1 : up_[up_[u][k - 1]][k - 1];
+        }
+        for (int v : adj[u]) {
+            if (v != p) dfs(v, u, d + 1, adj);
+        }
+    }
+
+public:
+    BinaryLiftingLCA(int n, int root, const std::vector<std::vector<int>>& adj)
+        : LOG_(1) {
+        while ((1 << LOG_) <= n) ++LOG_;
+        up_.assign(n, std::vector<int>(LOG_, -1));
+        depth_.assign(n, 0);
+        dfs(root, -1, 0, adj);
+    }
+
+    int lift(int u, int steps) const {
+        for (int k = 0; k < LOG_ && u != -1; ++k) {
+            if (steps & (1 << k)) u = up_[u][k];
+        }
+        return u;
+    }
+
+    int lca(int u, int v) const {
+        if (depth_[u] < depth_[v]) std::swap(u, v);
+        u = lift(u, depth_[u] - depth_[v]);
+        if (u == v) return u;
+        for (int k = LOG_ - 1; k >= 0; --k) {
+            if (up_[u][k] != up_[v][k]) {
+                u = up_[u][k];
+                v = up_[v][k];
+            }
+        }
+        return up_[u][0];
+    }
+};
+```
+
+</details>
+
+### 6.3 Binary Search Trees (BST) & Self-Balancing Trees Overview
+
+> [!WARNING]
+> **BST Validation Trap:** Checking only `node->left->val < node->val < node->right->val` is **wrong**! Every node in the left subtree must be strictly less than `node->val`. Always propagate `(minBound, maxBound)` using `long long` (`LLONG_MIN`, `LLONG_MAX`) to handle `INT_MIN`/`INT_MAX` node values safely.
+
+```cpp
+// BST Insert, Delete, Validate, Kth Smallest. Average: O(H), Worst (skewed): O(N)
+TreeNode* insertBST(TreeNode* root, int key) {
+    if (!root) return new TreeNode(key);
+    if (key < root->val) root->left = insertBST(root->left, key);
+    else if (key > root->val) root->right = insertBST(root->right, key);
+    return root;
+}
+
+TreeNode* deleteBST(TreeNode* root, int key) {
+    if (!root) return nullptr;
+    if (key < root->val) root->left = deleteBST(root->left, key);
+    else if (key > root->val) root->right = deleteBST(root->right, key);
+    else {
+        if (!root->left) { TreeNode* r = root->right; delete root; return r; }
+        if (!root->right) { TreeNode* l = root->left; delete root; return l; }
+        TreeNode* succ = root->right;
+        while (succ->left) succ = succ->left;
+        root->val = succ->val;
+        root->right = deleteBST(root->right, succ->val);
+    }
+    return root;
+}
+
+bool isValidBST(TreeNode* node, long long lo = LLONG_MIN, long long hi = LLONG_MAX) {
+    if (!node) return true;
+    if (node->val <= lo || node->val >= hi) return false;
+    return isValidBST(node->left, lo, node->val) &&
+           isValidBST(node->right, node->val, hi);
+}
+
+int kthSmallestBST(TreeNode* root, int k) {
+    std::stack<TreeNode*> st;
+    TreeNode* cur = root;
+    while (cur || !st.empty()) {
+        while (cur) { st.push(cur); cur = cur->left; }
+        cur = st.top(); st.pop();
+        if (--k == 0) return cur->val;
+        cur = cur->right;
+    }
+    return -1;
+}
+```
+
+#### Self-Balancing BSTs: AVL vs. Red-Black Trees
+
+| Property | AVL Tree | Red-Black Tree (`std::map` / `std::set`) |
+| :--- | :--- | :--- |
+| **Balance Invariant** | `|height(L) - height(R)| <= 1` | No path is $> 2\times$ longer than any other (black-height equal) |
+| **Height Bound** | $\le 1.44 \log_2 N$ | $\le 2 \log_2(N + 1)$ |
+| **Rotations on Insert/Delete** | Insert: $\le 2$, Delete: $O(\log N)$ | Insert: $\le 2$, Delete: $\le 3$ rotations |
+| **Best Use Case** | Read-heavy workloads (faster lookups) | Mixed insert/delete workloads (C++ STL standard) |
+
+### 6.4 Binary Heaps, Heapify, Top-K & Merge K Sorted Lists
+
+- **Building a Heap (`heapify`):** Bottom-up sift-down from `n/2 - 1` down to `0` runs in **$O(N)$** time (not $O(N \log N)$!), because most nodes are near the leaves with small heights.
+- **Top-$K$ Largest Elements:** Maintain a **min-heap of size $K$** ($O(N \log K)$ time, $O(K)$ space). Whenever size exceeds $K$, pop the smallest.
+
+```cpp
+#include <queue>
+#include <utility>
+#include <vector>
+
+// In-place Max-Heapify & O(N) Build-Heap
+void siftDown(std::vector<int>& a, int n, int i) {
+    while (true) {
+        int largest = i, l = 2 * i + 1, r = 2 * i + 2;
+        if (l < n && a[l] > a[largest]) largest = l;
+        if (r < n && a[r] > a[largest]) largest = r;
+        if (largest == i) break;
+        std::swap(a[i], a[largest]);
+        i = largest;
+    }
+}
+
+void buildMaxHeap(std::vector<int>& a) {
+    int n = static_cast<int>(a.size());
+    for (int i = n / 2 - 1; i >= 0; --i) siftDown(a, n, i);
+}
+
+// Kth Largest Element. Time: O(N log K), Space: O(K)
+int findKthLargest(const std::vector<int>& nums, int k) {
+    std::priority_queue<int, std::vector<int>, std::greater<int>> minPQ;
+    for (int x : nums) {
+        minPQ.push(x);
+        if (static_cast<int>(minPQ.size()) > k) minPQ.pop();
+    }
+    return minPQ.top();
+}
+
+// Merge K Sorted Lists. Time: O(N log K), Space: O(K)
+struct ListNodeHeap {
+    int val;
+    ListNodeHeap* next;
+    explicit ListNodeHeap(int v) : val(v), next(nullptr) {}
+};
+
+ListNodeHeap* mergeKLists(const std::vector<ListNodeHeap*>& lists) {
+    auto cmp = [](ListNodeHeap* a, ListNodeHeap* b) { return a->val > b->val; };
+    std::priority_queue<ListNodeHeap*, std::vector<ListNodeHeap*>, decltype(cmp)> pq(cmp);
+    for (auto* head : lists) {
+        if (head) pq.push(head);
+    }
+    ListNodeHeap dummy(0);
+    ListNodeHeap* tail = &dummy;
+    while (!pq.empty()) {
+        ListNodeHeap* node = pq.top();
+        pq.pop();
+        tail->next = node;
+        tail = tail->next;
+        if (node->next) pq.push(node->next);
+    }
+    return dummy.next;
+}
+```
+
+---
+
+## Module 7: Advanced Data Structures
+
+### 7.1 Trie (Prefix Tree) & Bitwise Trie (Maximum XOR)
+
+- **Standard Trie:** Stores strings character by character. Lookup/Insert in **$O(L)$** where $L$ is word length.
+- **Bitwise Trie:** Stores 32-bit integers MSB-first (`bit = 30` down to `0`). To maximize `x ^ y`, greedily walk the **opposite bit** `(bit ^ 1)` at every level. Time: **$O(N \cdot 31)$**.
+
+```cpp
+#include <algorithm>
+#include <array>
+#include <memory>
+#include <string>
+#include <vector>
+
+class Trie {
+    struct Node {
+        std::array<int, 26> next{};
+        bool isEnd = false;
+        Node() { next.fill(-1); }
+    };
+    std::vector<Node> nodes_{1}; // index 0 = root (arena allocation avoids pointer overhead)
+
+public:
+    void insert(const std::string& word) {
+        int cur = 0;
+        for (char ch : word) {
+            int idx = ch - 'a';
+            if (nodes_[cur].next[idx] == -1) {
+                nodes_[cur].next[idx] = static_cast<int>(nodes_.size());
+                nodes_.emplace_back();
+            }
+            cur = nodes_[cur].next[idx];
+        }
+        nodes_[cur].isEnd = true;
+    }
+
+    bool search(const std::string& word) const {
+        int cur = 0;
+        for (char ch : word) {
+            int idx = ch - 'a';
+            if (nodes_[cur].next[idx] == -1) return false;
+            cur = nodes_[cur].next[idx];
+        }
+        return nodes_[cur].isEnd;
+    }
+
+    bool startsWith(const std::string& prefix) const {
+        int cur = 0;
+        for (char ch : prefix) {
+            int idx = ch - 'a';
+            if (nodes_[cur].next[idx] == -1) return false;
+            cur = nodes_[cur].next[idx];
+        }
+        return true;
+    }
+};
+
+// Bitwise Trie: Maximum XOR of two numbers in array. Time: O(N * 31)
+class BitwiseTrie {
+    struct Node { std::array<int, 2> child{-1, -1}; };
+    std::vector<Node> nodes_{1};
+
+public:
+    void insert(int num) {
+        int cur = 0;
+        for (int b = 30; b >= 0; --b) {
+            int bit = (num >> b) & 1;
+            if (nodes_[cur].child[bit] == -1) {
+                nodes_[cur].child[bit] = static_cast<int>(nodes_.size());
+                nodes_.emplace_back();
+            }
+            cur = nodes_[cur].child[bit];
+        }
+    }
+
+    int maxXor(int num) const {
+        int cur = 0, ans = 0;
+        for (int b = 30; b >= 0; --b) {
+            int bit = (num >> b) & 1;
+            int want = bit ^ 1;
+            if (nodes_[cur].child[want] != -1) {
+                ans |= (1 << b);
+                cur = nodes_[cur].child[want];
+            } else {
+                cur = nodes_[cur].child[bit];
+            }
+        }
+        return ans;
+    }
+};
+```
+
+### 7.2 Disjoint Set Union (DSU)
+
+Combines **Path Compression** (`find`) and **Union by Size** (`unite`) for **$O(\alpha(N))$** amortized time per operation. Essential for dynamic connectivity and Kruskal's MST.
+
+```cpp
+#include <numeric>
+#include <utility>
+#include <vector>
+
+class DSU {
+    std::vector<int> parent_, sz_;
+    int components_;
+
+public:
+    explicit DSU(int n) : parent_(n), sz_(n, 1), components_(n) {
+        std::iota(parent_.begin(), parent_.end(), 0);
+    }
+
+    int find(int x) {
+        if (parent_[x] == x) return x;
+        return parent_[x] = find(parent_[x]); // Path compression
+    }
+
+    bool unite(int a, int b) {
+        int ra = find(a), rb = find(b);
+        if (ra == rb) return false;
+        if (sz_[ra] < sz_[rb]) std::swap(ra, rb); // Union by size
+        parent_[rb] = ra;
+        sz_[ra] += sz_[rb];
+        --components_;
+        return true;
+    }
+
+    bool connected(int a, int b) { return find(a) == find(b); }
+    int countComponents() const { return components_; }
+    int sizeOf(int x) { return sz_[find(x)]; }
+};
+```
+
+### 7.3 Segment Tree (with Lazy Propagation) & Fenwick Tree (BIT)
+
+| Feature | Fenwick Tree (BIT) | Segment Tree (with Lazy Propagation) |
+| :--- | :--- | :--- |
+| **Memory** | `N + 1` ints ($O(N)$) | `4 * N` nodes ($O(4N)$) |
+| **Operations** | Point Update + Prefix Query (invertible ops like `+`, `^`) | Arbitrary Range Update + Range Query (`min`, `max`, `sum`, `gcd`) |
+| **Speed** | Extremely fast constant factor (bitwise `idx & -idx`) | Slightly larger constant factor, far more versatile |
+
+```text
+Fenwick Tree Index Responsibility (1-indexed):
+  idx = 6 (0110_2) -> lowest set bit = 2 -> covers range [5..6]
+  Next parent on update: idx += (idx & -idx)  -> 6 + 2 = 8 (1000_2)
+  Next prefix on query:  idx -= (idx & -idx)  -> 6 - 2 = 4 (0100_2)
+```
+
+```cpp
+#include <vector>
+
+// 1. Fenwick Tree (Binary Indexed Tree) - 0-indexed public API, 1-indexed internally
+class FenwickTree {
+    int n_;
+    std::vector<long long> bit_;
+
+public:
+    explicit FenwickTree(int n) : n_(n), bit_(n + 1, 0) {}
+
+    void add(int idx, long long delta) {
+        for (int i = idx + 1; i <= n_; i += i & -i) bit_[i] += delta;
+    }
+
+    long long prefixSum(int idx) const { // inclusive [0..idx]
+        long long sum = 0;
+        for (int i = idx + 1; i > 0; i -= i & -i) sum += bit_[i];
+        return sum;
+    }
+
+    long long rangeSum(int l, int r) const {
+        if (l > r) return 0;
+        return prefixSum(r) - (l > 0 ? prefixSum(l - 1) : 0);
+    }
+};
+
+// 2. Segment Tree with Lazy Propagation (Range Add + Range Sum). Build O(N), Query/Update O(log N)
+class LazySegmentTree {
+    int n_;
+    std::vector<long long> tree_, lazy_;
+
+    void build(int node, int l, int r, const std::vector<long long>& a) {
+        if (l == r) { tree_[node] = a[l]; return; }
+        int mid = l + (r - l) / 2;
+        build(2 * node, l, mid, a);
+        build(2 * node + 1, mid + 1, r, a);
+        tree_[node] = tree_[2 * node] + tree_[2 * node + 1];
+    }
+
+    void push(int node, int l, int r) {
+        if (lazy_[node] == 0) return;
+        int mid = l + (r - l) / 2;
+        long long val = lazy_[node];
+        tree_[2 * node] += val * (mid - l + 1);
+        lazy_[2 * node] += val;
+        tree_[2 * node + 1] += val * (r - mid);
+        lazy_[2 * node + 1] += val;
+        lazy_[node] = 0;
+    }
+
+    void update(int node, int l, int r, int ql, int qr, long long val) {
+        if (ql > r || qr < l) return;
+        if (ql <= l && r <= qr) {
+            tree_[node] += val * (r - l + 1);
+            lazy_[node] += val;
+            return;
+        }
+        push(node, l, r);
+        int mid = l + (r - l) / 2;
+        update(2 * node, l, mid, ql, qr, val);
+        update(2 * node + 1, mid + 1, r, ql, qr, val);
+        tree_[node] = tree_[2 * node] + tree_[2 * node + 1];
+    }
+
+    long long query(int node, int l, int r, int ql, int qr) {
+        if (ql > r || qr < l) return 0;
+        if (ql <= l && r <= qr) return tree_[node];
+        push(node, l, r);
+        int mid = l + (r - l) / 2;
+        return query(2 * node, l, mid, ql, qr) +
+               query(2 * node + 1, mid + 1, r, ql, qr);
+    }
+
+public:
+    explicit LazySegmentTree(const std::vector<long long>& a)
+        : n_(static_cast<int>(a.size())), tree_(4 * n_, 0), lazy_(4 * n_, 0) {
+        if (n_ > 0) build(1, 0, n_ - 1, a);
+    }
+
+    void rangeAdd(int l, int r, long long val) { update(1, 0, n_ - 1, l, r, val); }
+    long long rangeSum(int l, int r) { return query(1, 0, n_ - 1, l, r); }
+};
+```
+
+---
+
+## Module 8: Graphs (Basic to Advanced)
+
+### 8.1 Representations, BFS, DFS, Connected Components & Bipartite Check
+
+- **Adjacency Matrix (`V x V`):** $O(1)$ edge lookup, $O(V^2)$ space — only use for dense graphs ($V \le 1000$) or Floyd-Warshall.
+- **Adjacency List (`vector<vector<int>>`):** $O(V + E)$ space — standard for sparse graphs.
+
+```cpp
+#include <queue>
+#include <vector>
+
+// BFS (Shortest Path in Unweighted Graph). Time: O(V + E), Space: O(V)
+std::vector<int> bfsDistances(int n, int src, const std::vector<std::vector<int>>& adj) {
+    std::vector<int> dist(n, -1);
+    std::queue<int> q;
+    dist[src] = 0;
+    q.push(src);
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        for (int v : adj[u]) {
+            if (dist[v] == -1) {
+                dist[v] = dist[u] + 1;
+                q.push(v);
+            }
+        }
+    }
+    return dist;
+}
+
+// Bipartite Check (2-Coloring across all connected components). Time: O(V + E)
+bool isBipartite(int n, const std::vector<std::vector<int>>& adj) {
+    std::vector<int> color(n, -1);
+    for (int start = 0; start < n; ++start) {
+        if (color[start] != -1) continue;
+        std::queue<int> q;
+        color[start] = 0;
+        q.push(start);
+        while (!q.empty()) {
+            int u = q.front();
+            q.pop();
+            for (int v : adj[u]) {
+                if (color[v] == -1) {
+                    color[v] = color[u] ^ 1;
+                    q.push(v);
+                } else if (color[v] == color[u]) {
+                    return false; // Odd-length cycle detected
+                }
+            }
+        }
+    }
+    return true;
+}
+```
+
+### 8.2 Cycle Detection & Topological Sort (Kahn's BFS & DFS)
+
+> [!IMPORTANT]
+> **Directed vs. Undirected Cycle Detection:**
+> - **Undirected:** A visited neighbor `v != parent` proves a cycle.
+> - **Directed:** A visited neighbor is **only** a cycle if `v` is currently in the **active recursion stack** (`state[v] == 1`), not merely visited in a previous branch (`state[v] == 2`).
+
+```cpp
+#include <algorithm>
+#include <queue>
+#include <vector>
+
+// 1. Undirected Cycle Detection (DFS). Time: O(V + E)
+bool hasCycleUndirectedDfs(int u, int parent, const std::vector<std::vector<int>>& adj,
+                           std::vector<bool>& vis) {
+    vis[u] = true;
+    for (int v : adj[u]) {
+        if (!vis[v]) {
+            if (hasCycleUndirectedDfs(v, u, adj, vis)) return true;
+        } else if (v != parent) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// 2. Directed Cycle Detection (3-color DFS: 0=unvisited, 1=visiting, 2=done). Time: O(V + E)
+bool hasCycleDirectedDfs(int u, const std::vector<std::vector<int>>& adj,
+                         std::vector<int>& state) {
+    state[u] = 1;
+    for (int v : adj[u]) {
+        if (state[v] == 1) return true;
+        if (state[v] == 0 && hasCycleDirectedDfs(v, adj, state)) return true;
+    }
+    state[u] = 2;
+    return false;
+}
+
+// 3. Topological Sort: Kahn's BFS (also detects cycles if res.size() < n). Time: O(V + E)
+std::vector<int> topoSortKahn(int n, const std::vector<std::vector<int>>& adj) {
+    std::vector<int> indeg(n, 0);
+    for (int u = 0; u < n; ++u) {
+        for (int v : adj[u]) ++indeg[v];
+    }
+    std::queue<int> q;
+    for (int i = 0; i < n; ++i) {
+        if (indeg[i] == 0) q.push(i);
+    }
+    std::vector<int> order;
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        order.push_back(u);
+        for (int v : adj[u]) {
+            if (--indeg[v] == 0) q.push(v);
+        }
+    }
+    return (static_cast<int>(order.size()) == n) ? order : std::vector<int>{};
+}
+
+// 4. Topological Sort: DFS Post-Order (for DAGs). Time: O(V + E)
+void topoDfsHelper(int u, const std::vector<std::vector<int>>& adj,
+                   std::vector<bool>& vis, std::vector<int>& order) {
+    vis[u] = true;
+    for (int v : adj[u]) {
+        if (!vis[v]) topoDfsHelper(v, adj, vis, order);
+    }
+    order.push_back(u);
+}
+
+std::vector<int> topoSortDFS(int n, const std::vector<std::vector<int>>& adj) {
+    std::vector<bool> vis(n, false);
+    std::vector<int> order;
+    for (int i = 0; i < n; ++i) {
+        if (!vis[i]) topoDfsHelper(i, adj, vis, order);
+    }
+    std::reverse(order.begin(), order.end());
+    return order;
+}
+```
+
+### 8.3 Shortest Path Algorithms
+
+| Algorithm | Edge Weights | Time Complexity | Space | Handles Negative Cycles? |
+| :--- | :--- | :---: | :---: | :--- |
+| **BFS** | Unweighted (all `1`) | $O(V + E)$ | $O(V)$ | N/A |
+| **0-1 BFS (`deque`)** | `0` or `1` only | $O(V + E)$ | $O(V)$ | N/A |
+| **Dijkstra (`priority_queue`)** | Non-negative ($\ge 0$) | $O((V + E) \log V)$ | $O(V + E)$ | **No** (infinite loop / wrong answer) |
+| **Bellman-Ford** | Any (incl. negative) | $O(V \cdot E)$ | $O(V)$ | **Yes** (detects via $V$-th pass) |
+| **Floyd-Warshall** | All-pairs, any weight | $O(V^3)$ | $O(V^2)$ | **Yes** (`dist[i][i] < 0`) |
+
+```cpp
+#include <algorithm>
+#include <deque>
+#include <limits>
+#include <queue>
+#include <tuple>
+#include <utility>
+#include <vector>
+
+constexpr long long INF = 4e18;
+
+// 1. Dijkstra's Algorithm. Time: O((V + E) log V)
+std::vector<long long> dijkstra(int n, int src,
+                                const std::vector<std::vector<std::pair<int, int>>>& adj) {
+    std::vector<long long> dist(n, INF);
+    using P = std::pair<long long, int>; // {dist, node}
+    std::priority_queue<P, std::vector<P>, std::greater<P>> pq;
+    dist[src] = 0;
+    pq.push({0, src});
+
+    while (!pq.empty()) {
+        auto [d, u] = pq.top();
+        pq.pop();
+        if (d > dist[u]) continue; // Skip stale entry!
+        for (auto [v, w] : adj[u]) {
+            if (dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+                pq.push({dist[v], v});
+            }
+        }
+    }
+    return dist;
+}
+
+// 2. 0-1 BFS (weights in {0, 1}). Time: O(V + E)
+std::vector<int> zeroOneBfs(int n, int src,
+                            const std::vector<std::vector<std::pair<int, int>>>& adj) {
+    std::vector<int> dist(n, std::numeric_limits<int>::max());
+    std::deque<int> dq;
+    dist[src] = 0;
+    dq.push_front(src);
+
+    while (!dq.empty()) {
+        int u = dq.front();
+        dq.pop_front();
+        for (auto [v, w] : adj[u]) {
+            if (dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+                if (w == 0) dq.push_front(v);
+                else dq.push_back(v);
+            }
+        }
+    }
+    return dist;
+}
+
+// 3. Bellman-Ford (returns empty vector if negative cycle reachable). Time: O(V * E)
+std::vector<long long> bellmanFord(int n, int src,
+                                   const std::vector<std::tuple<int, int, int>>& edges) {
+    std::vector<long long> dist(n, INF);
+    dist[src] = 0;
+    for (int i = 0; i < n - 1; ++i) {
+        bool changed = false;
+        for (auto [u, v, w] : edges) {
+            if (dist[u] < INF && dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+                changed = true;
+            }
+        }
+        if (!changed) break;
+    }
+    for (auto [u, v, w] : edges) {
+        if (dist[u] < INF && dist[u] + w < dist[v]) return {}; // Negative cycle!
+    }
+    return dist;
+}
+
+// 4. Floyd-Warshall All-Pairs Shortest Path. Time: O(V^3), Space: O(V^2)
+void floydWarshall(int n, std::vector<std::vector<long long>>& dist) {
+    for (int k = 0; k < n; ++k) {
+        for (int i = 0; i < n; ++i) {
+            if (dist[i][k] == INF) continue;
+            for (int j = 0; j < n; ++j) {
+                if (dist[k][j] < INF) {
+                    dist[i][j] = std::min(dist[i][j], dist[i][k] + dist[k][j]);
+                }
+            }
+        }
+    }
+}
+```
+
+### 8.4 MST (Kruskal's & Prim's), Tarjan's SCC, Bridges & Articulation Points
+
+- **Kruskal's MST:** Sort edges by weight ($O(E \log E)$) and greedily unite components with DSU. Best for **sparse** graphs.
+- **Prim's MST:** Grow MST from a start vertex using a min-heap ($O((V + E) \log V)$). Best for **dense** graphs.
+- **Tarjan's Algorithms (`tin` / `low`):**
+  - **SCC (Directed):** Maintains an active stack (`onStack`). When `low[u] == tin[u]`, `u` is the root of an SCC; pop until `u`.
+  - **Bridges (Undirected):** Edge `(u, v)` is a bridge iff `low[v] > tin[u]`.
+  - **Articulation Points (Undirected):** `u` is an articulation point if (a) `u` is DFS root with $\ge 2$ children, or (b) `u` is non-root with a child `v` where `low[v] >= tin[u]`.
+
+```cpp
+#include <algorithm>
+#include <numeric>
+#include <queue>
+#include <stack>
+#include <tuple>
+#include <utility>
+#include <vector>
+
+// 1. Kruskal's Minimum Spanning Tree. Time: O(E log E)
+long long kruskalMST(int n, std::vector<std::tuple<int, int, int>>& edges) {
+    // edges: {weight, u, v}
+    std::sort(edges.begin(), edges.end());
+    std::vector<int> parent(n), sz(n, 1);
+    std::iota(parent.begin(), parent.end(), 0);
+
+    auto find = [&](auto&& self, int x) -> int {
+        return parent[x] == x ? x : parent[x] = self(self, parent[x]);
+    };
+
+    long long mstWeight = 0;
+    int edgesUsed = 0;
+    for (auto [w, u, v] : edges) {
+        int ru = find(find, u), rv = find(find, v);
+        if (ru != rv) {
+            if (sz[ru] < sz[rv]) std::swap(ru, rv);
+            parent[rv] = ru;
+            sz[ru] += sz[rv];
+            mstWeight += w;
+            if (++edgesUsed == n - 1) break;
+        }
+    }
+    return (edgesUsed == n - 1) ? mstWeight : -1;
+}
+
+// 2. Prim's Minimum Spanning Tree. Time: O((V + E) log V)
+long long primMST(int n, const std::vector<std::vector<std::pair<int, int>>>& adj) {
+    std::vector<bool> inMST(n, false);
+    using P = std::pair<int, int>; // {weight, node}
+    std::priority_queue<P, std::vector<P>, std::greater<P>> pq;
+    pq.push({0, 0});
+    long long total = 0;
+    int taken = 0;
+    while (!pq.empty() && taken < n) {
+        auto [w, u] = pq.top();
+        pq.pop();
+        if (inMST[u]) continue;
+        inMST[u] = true;
+        total += w;
+        ++taken;
+        for (auto [v, edgeW] : adj[u]) {
+            if (!inMST[v]) pq.push({edgeW, v});
+        }
+    }
+    return (taken == n) ? total : -1;
+}
+
+// 3. Tarjan's Strongly Connected Components (Directed Graph). Time: O(V + E)
+std::vector<std::vector<int>> tarjanSCC(int n, const std::vector<std::vector<int>>& adj) {
+    std::vector<int> tin(n, -1), low(n, -1);
+    std::vector<bool> onStack(n, false);
+    std::stack<int> st;
+    std::vector<std::vector<int>> sccs;
+    int timer = 0;
+
+    auto dfs = [&](auto&& self, int u) -> void {
+        tin[u] = low[u] = timer++;
+        st.push(u);
+        onStack[u] = true;
+        for (int v : adj[u]) {
+            if (tin[v] == -1) {
+                self(self, v);
+                low[u] = std::min(low[u], low[v]);
+            } else if (onStack[v]) {
+                low[u] = std::min(low[u], tin[v]);
+            }
+        }
+        if (low[u] == tin[u]) {
+            std::vector<int> comp;
+            while (true) {
+                int v = st.top(); st.pop();
+                onStack[v] = false;
+                comp.push_back(v);
+                if (v == u) break;
+            }
+            sccs.push_back(std::move(comp));
+        }
+    };
+
+    for (int i = 0; i < n; ++i) {
+        if (tin[i] == -1) dfs(dfs, i);
+    }
+    return sccs;
+}
+
+// 4. Bridges & Articulation Points (Undirected Graph). Time: O(V + E)
+void findBridgesAndArticulation(
+    int n, const std::vector<std::vector<int>>& adj,
+    std::vector<std::pair<int, int>>& bridges, std::vector<int>& articulationPoints) {
+    std::vector<int> tin(n, -1), low(n, -1);
+    std::vector<bool> isArt(n, false);
+    int timer = 0;
+
+    auto dfs = [&](auto&& self, int u, int parent) -> void {
+        tin[u] = low[u] = timer++;
+        int children = 0;
+        for (int v : adj[u]) {
+            if (v == parent) continue;
+            if (tin[v] != -1) {
+                low[u] = std::min(low[u], tin[v]); // Back-edge
+            } else {
+                ++children;
+                self(self, v, u);
+                low[u] = std::min(low[u], low[v]);
+                if (low[v] > tin[u]) bridges.emplace_back(u, v);
+                if (parent != -1 && low[v] >= tin[u]) isArt[u] = true;
+            }
+        }
+        if (parent == -1 && children > 1) isArt[u] = true;
+    };
+
+    for (int i = 0; i < n; ++i) {
+        if (tin[i] == -1) dfs(dfs, i, -1);
+    }
+    for (int i = 0; i < n; ++i) {
+        if (isArt[i]) articulationPoints.push_back(i);
+    }
+}
+```
+
+---
+
+## Module 9: Dynamic Programming (DP) Patterns
+
+### 9.1 The 3-Stage DP Framework (Memoization $\rightarrow$ Tabulation $\rightarrow$ Space Optimization)
+
+1. **Define State:** What minimal parameters uniquely identify a subproblem? (e.g., `dp[i]` = max loot from `0..i`).
+2. **Write Transition:** Express `dp[state]` using smaller subproblems + base cases.
+3. **Optimize Space:** If `dp[i]` only depends on `dp[i-1]` and `dp[i-2]` (or current & previous row), collapse dimensions from $O(N)$ to $O(1)$ or $O(N \cdot W)$ to $O(W)$.
+
+```mermaid
+flowchart LR
+    A["1. Recursive Relation + Base Case"] --> B["2. Top-Down Memoization (Cache)"]
+    B --> C["3. Bottom-Up Tabulation (Iterative)"]
+    C --> D["4. Rolling Array Space Optimization"]
+```
+
+### 9.2 Core DP Patterns with Optimal C++ Implementations
+
+#### 1. 1D DP (Climbing Stairs & House Robber)
+
+```cpp
+#include <algorithm>
+#include <vector>
+
+// Climbing Stairs (1 or 2 steps). Time: O(N), Space: O(1)
+int climbStairs(int n) {
+    if (n <= 2) return n;
+    int prev2 = 1, prev1 = 2;
+    for (int i = 3; i <= n; ++i) {
+        int cur = prev1 + prev2;
+        prev2 = prev1;
+        prev1 = cur;
+    }
+    return prev1;
+}
+
+// House Robber (no two adjacent elements). Time: O(N), Space: O(1)
+int houseRobber(const std::vector<int>& nums) {
+    int prev2 = 0, prev1 = 0;
+    for (int x : nums) {
+        int cur = std::max(prev1, prev2 + x);
+        prev2 = prev1;
+        prev1 = cur;
+    }
+    return prev1;
+}
+```
+
+#### 2. 0/1 & Unbounded Knapsack (1D Space-Optimized Loop Direction!)
+
+> [!TIP]
+> **The Golden Loop Direction Rule:**
+> - **0/1 Knapsack** (each item used **at most once**): iterate capacity `w` **backward** (`W` down to `wt[i]`) so you don't reuse the updated current-row value.
+> - **Unbounded Knapsack** (unlimited reuse): iterate capacity `w` **forward** (`wt[i]` up to `W`).
+
+```cpp
+#include <algorithm>
+#include <vector>
+
+// 0/1 Knapsack. Time: O(N * W), Space: O(W)
+int knapsack01(int W, const std::vector<int>& wt, const std::vector<int>& val) {
+    std::vector<int> dp(W + 1, 0);
+    for (size_t i = 0; i < wt.size(); ++i) {
+        for (int w = W; w >= wt[i]; --w) {
+            dp[w] = std::max(dp[w], dp[w - wt[i]] + val[i]);
+        }
+    }
+    return dp[W];
+}
+
+// Unbounded Knapsack. Time: O(N * W), Space: O(W)
+int knapsackUnbounded(int W, const std::vector<int>& wt, const std::vector<int>& val) {
+    std::vector<int> dp(W + 1, 0);
+    for (size_t i = 0; i < wt.size(); ++i) {
+        for (int w = wt[i]; w <= W; ++w) {
+            dp[w] = std::max(dp[w], dp[w - wt[i]] + val[i]);
+        }
+    }
+    return dp[W];
+}
+```
+
+#### 3. LCS (Space-Optimized) & LIS ($O(N \log N)$ Patience Sorting)
+
+```cpp
+#include <algorithm>
+#include <string>
+#include <vector>
+
+// Longest Common Subsequence. Time: O(N * M), Space: O(min(N, M))
+int longestCommonSubsequence(const std::string& a, const std::string& b) {
+    if (a.size() < b.size()) return longestCommonSubsequence(b, a);
+    int n = static_cast<int>(a.size()), m = static_cast<int>(b.size());
+    std::vector<int> prev(m + 1, 0), cur(m + 1, 0);
+    for (int i = 1; i <= n; ++i) {
+        for (int j = 1; j <= m; ++j) {
+            if (a[i - 1] == b[j - 1]) cur[j] = 1 + prev[j - 1];
+            else cur[j] = std::max(prev[j], cur[j - 1]);
+        }
+        std::swap(prev, cur);
+    }
+    return prev[m];
+}
+
+// Longest Increasing Subsequence (Strictly Increasing). Time: O(N log N), Space: O(N)
+// Note: use `upper_bound` instead of `lower_bound` for non-decreasing subsequence.
+int lengthOfLIS(const std::vector<int>& nums) {
+    std::vector<int> tails;
+    for (int x : nums) {
+        auto it = std::lower_bound(tails.begin(), tails.end(), x);
+        if (it == tails.end()) tails.push_back(x);
+        else *it = x;
+    }
+    return static_cast<int>(tails.size());
+}
+```
+
+#### 4. Grid DP, Interval DP (Matrix Chain Multiplication), Tree DP & Bitmask DP
+
+<details>
+<summary><strong>Code: Grid DP, Interval DP (MCM), Tree DP (House Robber III) & Bitmask DP (TSP)</strong></summary>
+
+```cpp
+#include <algorithm>
+#include <limits>
+#include <utility>
+#include <vector>
+
+// 1. Grid DP: Minimum Path Sum (Right/Down moves). Time: O(R * C), Space: O(C)
+int minPathSum(const std::vector<std::vector<int>>& grid) {
+    int R = static_cast<int>(grid.size()), C = static_cast<int>(grid[0].size());
+    std::vector<int> dp(C, 0);
+    dp[0] = grid[0][0];
+    for (int c = 1; c < C; ++c) dp[c] = dp[c - 1] + grid[0][c];
+    for (int r = 1; r < R; ++r) {
+        dp[0] += grid[r][0];
+        for (int c = 1; c < C; ++c) {
+            dp[c] = grid[r][c] + std::min(dp[c], dp[c - 1]);
+        }
+    }
+    return dp[C - 1];
+}
+
+// 2. Interval DP: Matrix Chain Multiplication. Time: O(N^3), Space: O(N^2)
+// Matrices have dimensions dims[i-1] x dims[i] for i = 1..n-1
+int matrixChainOrder(const std::vector<int>& dims) {
+    int n = static_cast<int>(dims.size()) - 1; // number of matrices
+    std::vector<std::vector<int>> dp(n, std::vector<int>(n, 0));
+    for (int len = 2; len <= n; ++len) {
+        for (int l = 0; l + len - 1 < n; ++l) {
+            int r = l + len - 1;
+            dp[l][r] = std::numeric_limits<int>::max();
+            for (int k = l; k < r; ++k) {
+                int cost = dp[l][k] + dp[k + 1][r] + dims[l] * dims[k + 1] * dims[r + 1];
+                dp[l][r] = std::min(dp[l][r], cost);
+            }
+        }
+    }
+    return dp[0][n - 1];
+}
+
+// 3. DP on Trees (Max Independent Set / House Robber on General Tree). Time: O(N)
+// Returns {rob_u, skip_u}
+std::pair<long long, long long> treeDpDfs(int u, int parent,
+                                          const std::vector<std::vector<int>>& adj,
+                                          const std::vector<int>& val) {
+    long long rob = val[u], skip = 0;
+    for (int v : adj[u]) {
+        if (v == parent) continue;
+        auto [robChild, skipChild] = treeDpDfs(v, u, adj, val);
+        rob += skipChild;
+        skip += std::max(robChild, skipChild);
+    }
+    return {rob, skip};
+}
+
+// 4. Bitmask DP: Traveling Salesperson Problem (TSP). Time: O(N^2 * 2^N), Space: O(N * 2^N)
+int tsp(const std::vector<std::vector<int>>& dist) {
+    int n = static_cast<int>(dist.size());
+    constexpr int BIG = 1e9;
+    int full = (1 << n) - 1;
+    std::vector<std::vector<int>> dp(1 << n, std::vector<int>(n, BIG));
+    dp[1][0] = 0; // Start at city 0
+
+    for (int mask = 1; mask <= full; ++mask) {
+        for (int u = 0; u < n; ++u) {
+            if (!(mask & (1 << u)) || dp[mask][u] >= BIG) continue;
+            for (int v = 0; v < n; ++v) {
+                if (mask & (1 << v)) continue;
+                int nextMask = mask | (1 << v);
+                dp[nextMask][v] = std::min(dp[nextMask][v], dp[mask][u] + dist[u][v]);
+            }
+        }
+    }
+    int ans = BIG;
+    for (int u = 1; u < n; ++u) {
+        ans = std::min(ans, dp[full][u] + dist[u][0]);
+    }
+    return ans;
+}
+```
+
+</details>
+
+---
+
+## Module 10: Master Complexity & Pattern Recognition Cheatsheet
+
+### 10.1 Constraint-to-Complexity Guide (~$10^8$ Operations / Second Rule)
+
+In competitive programming and online assessments, `N` tells you the required time complexity before you even write a line of code:
+
+| Input Size (`N`) | Max Acceptable Complexity | Typical Algorithms / Techniques |
+| :--- | :---: | :--- |
+| $N \le 10$ | $O(N!)$ | Backtracking, Permutations, N-Queens |
+| $N \le 20$ | $O(2^N)$ or $O(N^2 \cdot 2^N)$ | Bitmask DP (TSP), Meet-in-the-Middle, Subsets |
+| $N \le 100$ | $O(N^4)$ | 4D DP, brute-force quadruples |
+| $N \le 400$ | $O(N^3)$ | Floyd-Warshall, Interval DP (MCM) |
+| $N \le 2\,000 - 5\,000$ | $O(N^2)$ | 2D DP (LCS/Edit Distance), nested loops |
+| $N \le 10^5 - 5 \cdot 10^5$ | $O(N \log N)$ or $O(N)$ | Sorting, Binary Search, Heap, Segment Tree, Fenwick, DSU, Dijkstra |
+| $N \le 10^6 - 10^7$ | $O(N)$ or $O(N \log \log N)$ | Two Pointers, Sliding Window, Prefix Sum, KMP, Sieve, Monotonic Stack |
+| $N \ge 10^9$ | $O(\log N)$ or $O(\sqrt{N})$ or $O(1)$ | Binary Search on Answer, Binary Exponentiation, Math / Prime Factorization |
+
+### 10.2 Quick-Lookup Problem Clues $\rightarrow$ Data Structure / Algorithm
+
+| Problem Clue / Signal | Exact Pattern / Tool | Time Complexity |
+| :--- | :--- | :---: |
+| *"Sorted array"* or *"Minimize the maximum / Maximize the minimum"* | **Binary Search** / **Binary Search on Answer** | $O(\log N)$ / $O(N \log R)$ |
+| *"Contiguous subarray/substring with sum/unique constraint"* | **Sliding Window** / **Prefix Sum + HashMap** | $O(N)$ |
+| *"Next greater/smaller element"* or *"Largest area histogram"* | **Monotonic Stack** | $O(N)$ |
+| *"Maximum/minimum in every window of size K"* | **Monotonic Deque** | $O(N)$ |
+| *"Top K / Kth largest / Merge K sorted streams"* | **Binary Heap (`priority_queue`)** | $O(N \log K)$ |
+| *"Dynamic connectivity / Merging groups / Cycle in undirected graph"* | **Disjoint Set Union (DSU)** | $O(\alpha(N))$ |
+| *"Frequent range sum/min/max queries + updates"* | **Fenwick Tree (BIT)** / **Lazy Segment Tree** | $O(\log N)$ per query |
+| *"Prefix matching / Autocomplete / Max XOR of two numbers"* | **Trie** / **Bitwise Trie** | $O(L)$ / $O(31 \cdot N)$ |
+| *"Shortest path in unweighted / 0-1 / positive-weight graph"* | **BFS** / **0-1 BFS** / **Dijkstra** | $O(V+E)$ / $O((V+E)\log V)$ |
+| *"Task scheduling with dependencies / Course prerequisites"* | **Topological Sort (Kahn's BFS)** | $O(V + E)$ |
+| *"Count ways / Optimal choice over overlapping subproblems"* | **Dynamic Programming** (1D/2D/Knapsack/Bitmask) | Problem-dependent |
+| *"All combinations / Permutations / Valid board placements"* | **Backtracking** | Exponential |
+
+---
+
+## How to Contribute & Star
+
+If this guide helped you crack an interview, ace a contest, or solidify your C++ DSA fundamentals:
+
+1. **Star the repository** so more learners can discover it and you can keep it bookmarked!
+2. **Fork & Open a Pull Request** to add new problem walkthroughs, optimize implementations, or refine edge-case notes.
+3. **Open an Issue** if you spot a bug, typo, or want a deep-dive added for a specific pattern (e.g., Heavy-Light Decomposition, Aho-Corasick, Digit DP).
+
+<div align="center">
+
+**Built with precision by [Prince Singh (`PRINCE7021`)](https://github.com/PRINCE7021)**
+*Licensed under the [MIT License](./LICENSE).*
+
+</div>
