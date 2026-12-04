@@ -8,6 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](./LICENSE)
 [![Modules](https://img.shields.io/badge/Modules-10%20Comprehensive-success?style=for-the-badge)](#table-of-contents)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg?style=for-the-badge)](#how-to-contribute--star)
+[![GitHub Stars](https://img.shields.io/github/stars/PRINCE7021/dsa-cpp-vault?style=for-the-badge&color=gold)](https://github.com/PRINCE7021/dsa-cpp-vault/stargazers)
 
 *Curated by **Prince Singh** ([`PRINCE7021`](https://github.com/PRINCE7021)) · Repository: [`dsa-cpp-vault`](https://github.com/PRINCE7021/dsa-cpp-vault)*
 
@@ -15,13 +16,48 @@
 
 ---
 
-## Why This Guide?
+## 1-Minute Quick Start
 
-This repository combines a **single-file, zero-fluff, production-grade C++ & DSA reference** with runnable C++17 implementations ([`arrays/`](./arrays), [`searching/`](./searching), [`trees-and-graphs/`](./trees-and-graphs)) to take you from core C++ mechanics to advanced Competitive Programming and FAANG/SDE technical interviews.
+Clone the vault and compile any `.cpp` solution or the starter template locally with C++20:
 
-- **How to use for Technical Interviews:** Start with **Module 1** (STL mastery), **Module 3** (Two Pointers, Sliding Window, Binary Search), **Module 5–6** (Lists, Stacks, Trees, Heaps), and **Module 9** (DP Patterns). Use **Module 10** during mock interviews to map problem constraints to optimal patterns in under 60 seconds.
-- **How to use for Competitive Programming:** Focus on **Module 2** (Bit Manipulation & Amortized Complexity), **Module 4** (Modular Arithmetic & Sieve), **Module 7** (DSU, Fenwick, Segment Trees with Lazy Propagation), and **Module 8** (Dijkstra, 0-1 BFS, Tarjan's SCC/Bridges).
-- **Portability Note:** Examples use standard C++17/20 headers (`<iostream>`, `<vector>`, `<algorithm>`, etc.) so every snippet compiles cleanly across **GCC, Clang (macOS), and MSVC**. Competitive programming shortcuts like `#include <bits/stdc++.h>` are noted where applicable.
+```bash
+git clone https://github.com/PRINCE7021/dsa-cpp-vault.git
+cd dsa-cpp-vault
+g++ -std=c++20 -O2 -Wall -Wextra arrays/sliding_window.cpp -o main && ./main
+```
+
+- **30-Day Interview Sprint:** Focus on **Modules 1, 3, 5, 6, and 9**, then solve problems `#1–#4` of each pattern in the **[100-Problem Mastery Roadmap](./ROADMAP.md)**.
+- **60-Day Full Mastery / CP Prep:** Complete all **10 Modules**, use [`templates/cp_template.cpp`](./templates/cp_template.cpp) for timed contests, and check off all 100 problems in [`ROADMAP.md`](./ROADMAP.md).
+- **Vault Layout:** Runnable practice files in [`arrays/`](./arrays), [`searching/`](./searching), and [`trees-and-graphs/`](./trees-and-graphs) · CP starter in [`templates/cp_template.cpp`](./templates/cp_template.cpp) · Contribution guide in [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+- **Portability Note:** Examples use standard C++17/20 headers (`<iostream>`, `<vector>`, `<algorithm>`, etc.) so every snippet compiles cleanly across **GCC, Clang (macOS), and MSVC**.
+
+---
+
+## Quick Navigation Roadmap
+
+| Track | Target Audience | Recommended Modules | Core Focus |
+| :--- | :--- | :--- | :--- |
+| **Beginner** | C++ & STL Foundations | [Module 1](#module-1-modern-c-essentials-for-dsa) · [Module 2](#module-2-complexity-analysis--bit-manipulation) | Fast I/O, STL containers/iterators, Big-O, bit manipulation |
+| **Intermediate** | Coding Interviews (Easy–Medium) | [Module 3](#module-3-arrays-strings--core-algorithmic-paradigms) · [Module 4](#module-4-recursion-backtracking--math-for-dsa) · [Module 5](#module-5-linked-lists-stacks--queues) | Sliding window, binary search on answer, backtracking, LRU/LFU, monotonic stack |
+| **Advanced** | FAANG / Senior SDE Interviews | [Module 6](#module-6-trees-binary-search-trees--heaps) · [Module 8](#module-8-graphs-basic-to-advanced) · [Module 9](#module-9-dynamic-programming-dp-patterns) | Morris traversal, Binary Lifting LCA, Dijkstra/0-1 BFS, DP patterns |
+| **Competitive** | ICPC / Codeforces / Hard Rounds | [Module 7](#module-7-advanced-data-structures) · [Module 8](#module-8-graphs-basic-to-advanced) · [Module 10](#module-10-master-complexity--pattern-recognition-cheatsheet) | Trie, Bitwise Trie, DSU, Lazy Segment Tree, Fenwick, Tarjan SCC/Bridges |
+
+---
+
+## Master Big-O & Constraint-to-Algorithm Lookup Table
+
+Use input size `N` (assuming ~$10^8$ operations/sec) to eliminate suboptimal approaches immediately:
+
+| Input Size (`N`) | Max Acceptable Time | Typical Algorithms / Patterns |
+| :--- | :---: | :--- |
+| $N \le 10$ | $O(N!)$ | Backtracking, Permutations, N-Queens |
+| $N \le 20$ | $O(2^N)$ / $O(N^2 \cdot 2^N)$ | Bitmask DP (TSP), Subsets, Meet-in-the-Middle |
+| $N \le 100$ | $O(N^4)$ | 4D DP, brute-force quadruples |
+| $N \le 400$ | $O(N^3)$ | Floyd-Warshall, Interval DP (MCM) |
+| $N \le 2\,000 - 5\,000$ | $O(N^2)$ | 2D DP (LCS / Edit Distance), nested loops |
+| $N \le 10^5 - 5 \cdot 10^5$ | $O(N \log N)$ or $O(N)$ | Sorting, Binary Search, Heap, Segment Tree, Fenwick, DSU, Dijkstra |
+| $N \le 10^6 - 10^7$ | $O(N)$ or $O(N \log \log N)$ | Two Pointers, Sliding Window, Prefix Sum, KMP/Z, Sieve, Monotonic Stack |
+| $N \ge 10^9$ | $O(\log N)$ / $O(\sqrt{N})$ / $O(1)$ | Binary Search on Answer, Binary Exponentiation, Math / GCD |
 
 ---
 
@@ -46,7 +82,9 @@ This repository combines a **single-file, zero-fluff, production-grade C++ & DSA
 
 ## Table of Contents
 
-- [Why This Guide?](#why-this-guide)
+- [1-Minute Quick Start](#1-minute-quick-start)
+- [Quick Navigation Roadmap](#quick-navigation-roadmap)
+- [Master Big-O & Constraint-to-Algorithm Lookup Table](#master-big-o--constraint-to-algorithm-lookup-table)
 - [Master Complexity Comparison Table](#master-complexity-comparison-table)
 - [Module 1: Modern C++ Essentials for DSA](#module-1-modern-c-essentials-for-dsa)
 - [Module 2: Complexity Analysis & Bit Manipulation](#module-2-complexity-analysis--bit-manipulation)
@@ -257,6 +295,19 @@ void modernCppDemo() {
    ```
 
 </details>
+
+#### Iterators & Invalidation Rules
+
+| Container | Iterator Category | Supports `it + k`? | Invalidation on Insert / Erase |
+| :--- | :--- | :---: | :--- |
+| `vector<T>` | Random Access | Yes (`O(1)`) | Insert/reallocation invalidates **all** iterators; erase invalidates from point of erase onward |
+| `deque<T>` | Random Access | Yes (`O(1)`) | Insert at middle invalidates all; `push_front`/`push_back` invalidates iterators (pointers/refs remain valid) |
+| `list<T>` | Bidirectional | No (`std::next`) | Insert/erase **never** invalidates other nodes' iterators (except erased element) |
+| `set` / `map` | Bidirectional | No (`++it`/`--it`) | Insert/erase **never** invalidates iterators to other elements |
+| `unordered_map/set` | Forward | No (`++it` only) | Rehash on insert invalidates iterators; erase invalidates only the erased element |
+
+> [!CAUTION]
+> Never erase from a container inside a range-based `for` loop (`for (auto x : s) s.erase(x)`). Use `it = container.erase(it);` in a `while` loop so you advance to the next valid iterator safely.
 
 ---
 
@@ -528,7 +579,7 @@ int minShipCapacity(const std::vector<int>& weights, int days) {
 }
 ```
 
-### 3.4 Sorting Algorithms & String Matching (KMP & Rabin-Karp)
+### 3.4 Sorting Algorithms & String Matching (KMP, Rabin-Karp & Z-Algorithm)
 
 #### Sorting Comparison Table
 
@@ -581,10 +632,11 @@ void quickSort(std::vector<int>& a, int l, int r) {
 
 </details>
 
-#### String Matching: KMP & Rabin-Karp
+#### String Matching: KMP, Rabin-Karp & Z-Algorithm
 
 - **KMP (Knuth-Morris-Pratt):** Builds the Longest Prefix Suffix (`lps`) array in $O(M)$ so the text pointer **never moves backward**. Total time: **$O(N + M)$** deterministic.
 - **Rabin-Karp:** Uses a **rolling hash** to compare pattern and window hashes in $O(1)$, verifying character-by-character only on hash match. Average: **$O(N + M)$**, worst-case $O(NM)$ on hash collisions (mitigate with double hashing).
+- **Z-Algorithm:** Builds `z[i]` = length of the longest substring starting at `i` that matches a prefix of the string in **$O(N + M)$** using a sliding `[l, r]` Z-box. Run on `pat + '#' + text`; any index where `z[i] == m` is a match!
 
 ```cpp
 #include <string>
@@ -651,7 +703,42 @@ std::vector<int> rabinKarp(const std::string& text, const std::string& pat) {
     }
     return matches;
 }
+
+// Z-Algorithm: returns all 0-indexed match start positions. Time: O(N + M), Space: O(N + M)
+std::vector<int> zAlgorithmSearch(const std::string& text, const std::string& pat) {
+    int m = static_cast<int>(pat.size());
+    if (m == 0 || m > static_cast<int>(text.size())) return {};
+
+    std::string combined = pat + '\x01' + text; // '\x01' delimiter never appears in standard text
+    int len = static_cast<int>(combined.size());
+    std::vector<int> z(len, 0);
+    for (int i = 1, l = 0, r = 0; i < len; ++i) {
+        if (i <= r) z[i] = std::min(r - i + 1, z[i - l]);
+        while (i + z[i] < len && combined[z[i]] == combined[i + z[i]]) ++z[i];
+        if (i + z[i] - 1 > r) { l = i; r = i + z[i] - 1; }
+    }
+
+    std::vector<int> matches;
+    for (int i = m + 1; i < len; ++i) {
+        if (z[i] == m) matches.push_back(i - m - 1);
+    }
+    return matches;
+}
 ```
+
+<details>
+<summary><strong>Dry Run: KMP LPS Fallback vs. Z-Box Reuse</strong></summary>
+
+- **KMP on `pat = "ababc"`:**
+  - `i=0`: `lps[0] = 0`
+  - `i=1 ('b')`: mismatch `'b' != 'a'` -> `lps[1] = 0`
+  - `i=2 ('a')`: matches `pat[0]` -> `len=1`, `lps[2] = 1`
+  - `i=3 ('b')`: matches `pat[1]` -> `len=2`, `lps[3] = 2`
+  - `i=4 ('c')`: mismatch `'c' != pat[2] ('a')` -> fallback `len = lps[1] = 0` -> `lps[4] = 0`
+- **Z-Box on `"aba#ababa"`:**
+  - At `i = 4`, Z-box `[4, 6]` matches `"aba"` (`z[4] = 3`). At `i = 6`, since `6 <= r`, we initialize `z[6] = min(1, z[2]) = 1` and extend to `3` in `O(1)` amortized!
+
+</details>
 
 ---
 
@@ -815,6 +902,24 @@ long long modPow(long long base, long long exp, long long mod) {
 long long modInverse(long long a, long long mod) {
     return modPow(a, mod - 2, mod);
 }
+
+// Extended Euclidean Algorithm: finds (x, y) such that a*x + b*y = gcd(a, b). Time: O(log min(a,b))
+long long extGcd(long long a, long long b, long long& x, long long& y) {
+    if (b == 0) { x = 1; y = 0; return a; }
+    long long x1 = 0, y1 = 0;
+    long long g = extGcd(b, a % b, x1, y1);
+    x = y1;
+    y = x1 - (a / b) * y1;
+    return g;
+}
+
+// General Modular Inverse (works for ANY mod where gcd(a, mod) == 1, even composite mod)
+long long modInverseGeneral(long long a, long long mod) {
+    long long x = 0, y = 0;
+    long long g = extGcd(a, mod, x, y);
+    if (g != 1) return -1; // Inverse does not exist
+    return (x % mod + mod) % mod;
+}
 ```
 
 ---
@@ -931,6 +1036,54 @@ public:
         }
         cache_.emplace_front(key, value);
         pos_[key] = cache_.begin();
+    }
+};
+
+// 5. LFU Cache: O(1) get & put using frequency buckets + minFreq tracking
+class LFUCache {
+    struct Entry { int key, val, freq; };
+    int capacity_, minFreq_{0};
+    std::unordered_map<int, std::list<Entry>> freqBuckets_;
+    std::unordered_map<int, std::list<Entry>::iterator> keyPos_;
+
+    void touch(std::list<Entry>::iterator it) {
+        int key = it->key, val = it->val, f = it->freq;
+        freqBuckets_[f].erase(it);
+        if (freqBuckets_[f].empty()) {
+            freqBuckets_.erase(f);
+            if (minFreq_ == f) ++minFreq_;
+        }
+        freqBuckets_[f + 1].push_front({key, val, f + 1});
+        keyPos_[key] = freqBuckets_[f + 1].begin();
+    }
+
+public:
+    explicit LFUCache(int capacity) : capacity_(capacity) {}
+
+    int get(int key) {
+        auto it = keyPos_.find(key);
+        if (it == keyPos_.end()) return -1;
+        int val = it->second->val;
+        touch(it->second);
+        return val;
+    }
+
+    void put(int key, int value) {
+        if (capacity_ <= 0) return;
+        if (auto it = keyPos_.find(key); it != keyPos_.end()) {
+            it->second->val = value;
+            touch(it->second);
+            return;
+        }
+        if (static_cast<int>(keyPos_.size()) == capacity_) {
+            int evictKey = freqBuckets_[minFreq_].back().key;
+            freqBuckets_[minFreq_].pop_back();
+            if (freqBuckets_[minFreq_].empty()) freqBuckets_.erase(minFreq_);
+            keyPos_.erase(evictKey);
+        }
+        minFreq_ = 1;
+        freqBuckets_[1].push_front({key, value, 1});
+        keyPos_[key] = freqBuckets_[1].begin();
     }
 };
 ```
@@ -1549,6 +1702,16 @@ public:
 | **Speed** | Extremely fast constant factor (bitwise `idx & -idx`) | Slightly larger constant factor, far more versatile |
 
 ```text
+Segment Tree Range Decomposition (N = 4):
+             [0..3] (node 1)
+            /               \
+     [0..1] (2)           [2..3] (3)
+      /      \             /      \
+  [0](4)   [1](5)      [2](6)   [3](7)
+
+Lazy Propagation: tag `lazy[node]` holds pending update for children;
+only `push(node)` downward when recursion actually enters child ranges.
+
 Fenwick Tree Index Responsibility (1-indexed):
   idx = 6 (0110_2) -> lowest set bit = 2 -> covers range [5..6]
   Next parent on update: idx += (idx & -idx)  -> 6 + 2 = 8 (1000_2)
@@ -2224,6 +2387,19 @@ int tsp(const std::vector<std::vector<int>>& dist) {
 
 </details>
 
+#### Iterators & Invalidation Rules
+
+| Container | Iterator Category | Supports `it + k`? | Invalidation on Insert / Erase |
+| :--- | :--- | :---: | :--- |
+| `vector<T>` | Random Access | Yes (`O(1)`) | Insert/reallocation invalidates **all** iterators; erase invalidates from point of erase onward |
+| `deque<T>` | Random Access | Yes (`O(1)`) | Insert at middle invalidates all; `push_front`/`push_back` invalidates iterators (pointers/refs remain valid) |
+| `list<T>` | Bidirectional | No (`std::next`) | Insert/erase **never** invalidates other nodes' iterators (except erased element) |
+| `set` / `map` | Bidirectional | No (`++it`/`--it`) | Insert/erase **never** invalidates iterators to other elements |
+| `unordered_map/set` | Forward | No (`++it` only) | Rehash on insert invalidates iterators; erase invalidates only the erased element |
+
+> [!CAUTION]
+> Never erase from a container inside a range-based `for` loop (`for (auto x : s) s.erase(x)`). Use `it = container.erase(it);` in a `while` loop so you advance to the next valid iterator safely.
+
 ---
 
 ## Module 10: Master Complexity & Pattern Recognition Cheatsheet
@@ -2243,31 +2419,35 @@ In competitive programming and online assessments, `N` tells you the required ti
 | $N \le 10^6 - 10^7$ | $O(N)$ or $O(N \log \log N)$ | Two Pointers, Sliding Window, Prefix Sum, KMP, Sieve, Monotonic Stack |
 | $N \ge 10^9$ | $O(\log N)$ or $O(\sqrt{N})$ or $O(1)$ | Binary Search on Answer, Binary Exponentiation, Math / Prime Factorization |
 
-### 10.2 Quick-Lookup Problem Clues $\rightarrow$ Data Structure / Algorithm
+### 10.2 Problem-Pattern Recognition Matrix (Symptom $\rightarrow$ Data Structure $\rightarrow$ Template)
 
-| Problem Clue / Signal | Exact Pattern / Tool | Time Complexity |
-| :--- | :--- | :---: |
-| *"Sorted array"* or *"Minimize the maximum / Maximize the minimum"* | **Binary Search** / **Binary Search on Answer** | $O(\log N)$ / $O(N \log R)$ |
-| *"Contiguous subarray/substring with sum/unique constraint"* | **Sliding Window** / **Prefix Sum + HashMap** | $O(N)$ |
-| *"Next greater/smaller element"* or *"Largest area histogram"* | **Monotonic Stack** | $O(N)$ |
-| *"Maximum/minimum in every window of size K"* | **Monotonic Deque** | $O(N)$ |
-| *"Top K / Kth largest / Merge K sorted streams"* | **Binary Heap (`priority_queue`)** | $O(N \log K)$ |
-| *"Dynamic connectivity / Merging groups / Cycle in undirected graph"* | **Disjoint Set Union (DSU)** | $O(\alpha(N))$ |
-| *"Frequent range sum/min/max queries + updates"* | **Fenwick Tree (BIT)** / **Lazy Segment Tree** | $O(\log N)$ per query |
-| *"Prefix matching / Autocomplete / Max XOR of two numbers"* | **Trie** / **Bitwise Trie** | $O(L)$ / $O(31 \cdot N)$ |
-| *"Shortest path in unweighted / 0-1 / positive-weight graph"* | **BFS** / **0-1 BFS** / **Dijkstra** | $O(V+E)$ / $O((V+E)\log V)$ |
-| *"Task scheduling with dependencies / Course prerequisites"* | **Topological Sort (Kahn's BFS)** | $O(V + E)$ |
-| *"Count ways / Optimal choice over overlapping subproblems"* | **Dynamic Programming** (1D/2D/Knapsack/Bitmask) | Problem-dependent |
-| *"All combinations / Permutations / Valid board placements"* | **Backtracking** | Exponential |
+| Problem Symptom / Clue | Exact Data Structure / Algorithm | Core Template / Module | Target Complexity |
+| :--- | :--- | :--- | :---: |
+| *"Sorted array"* or *"Minimize the maximum / Maximize the minimum"* | **Binary Search** / **Binary Search on Answer** | [Module 3.3](#33-binary-search--binary-search-on-answer) | $O(\log N)$ / $O(N \log R)$ |
+| *"Contiguous subarray/substring with sum or unique constraint"* | **Sliding Window** / **Prefix Sum + HashMap** | [Module 3.1–3.2](#32-two-pointers--sliding-window) | $O(N)$ |
+| *"Exact substring occurrences in linear time"* | **KMP** / **Z-Algorithm** / **Rabin-Karp** | [Module 3.4](#34-sorting-algorithms--string-matching-kmp-rabin-karp--z-algorithm) | $O(N + M)$ |
+| *"Next greater/smaller element"* or *"Largest area histogram"* | **Monotonic Stack** | [Module 5.2](#52-monotonic-stack-monotonic-queue--infix-to-postfix) | $O(N)$ |
+| *"Maximum/minimum in every window of size K"* | **Monotonic Deque** | [Module 5.2](#52-monotonic-stack-monotonic-queue--infix-to-postfix) | $O(N)$ |
+| *"O(1) Cache eviction by recency / frequency"* | **LRU Cache** / **LFU Cache** | [Module 5.1](#51-singly-doubly-circular-linked-lists--core-algorithms) | $O(1)$ per op |
+| *"Top K / Kth largest / Merge K sorted streams"* | **Binary Heap (`priority_queue`)** | [Module 6.4](#64-binary-heaps-heapify-top-k--merge-k-sorted-lists) | $O(N \log K)$ |
+| *"Dynamic connectivity / Merging groups / Cycle in undirected graph"* | **Disjoint Set Union (DSU)** | [Module 7.2](#72-disjoint-set-union-dsu) | $O(\alpha(N))$ |
+| *"Frequent range sum/min/max queries + point/range updates"* | **Fenwick Tree (BIT)** / **Lazy Segment Tree** | [Module 7.3](#73-segment-tree-with-lazy-propagation--fenwick-tree-bit) | $O(\log N)$ per op |
+| *"Prefix matching / Autocomplete / Max XOR of two numbers"* | **Trie** / **Bitwise Trie** | [Module 7.1](#71-trie-prefix-tree--bitwise-trie-maximum-xor) | $O(L)$ / $O(31 \cdot N)$ |
+| *"Shortest path in unweighted / 0-1 / positive-weight / negative graph"* | **BFS** / **0-1 BFS** / **Dijkstra** / **Bellman-Ford** | [Module 8.3](#83-shortest-path-algorithms) | $O(V+E)$ to $O(VE)$ |
+| *"Task scheduling with dependencies / Course prerequisites"* | **Topological Sort (Kahn's BFS)** | [Module 8.2](#82-cycle-detection--topological-sort-kahns-bfs--dfs) | $O(V + E)$ |
+| *"Count ways / Optimal choice over overlapping subproblems"* | **Dynamic Programming** (1D/2D/Knapsack/Bitmask) | [Module 9](#module-9-dynamic-programming-dp-patterns) | Problem-dependent |
+| *"All combinations / Permutations / Valid board placements"* | **Backtracking** | [Module 4.1](#41-backtracking-state-space-modeling) | Exponential |
+
+> Ready to practice? Track your progress across 100 curated problems in [`ROADMAP.md`](./ROADMAP.md) using [`templates/cp_template.cpp`](./templates/cp_template.cpp).
 
 ---
 
 ## How to Contribute & Star
 
-If this guide helped you crack an interview, ace a contest, or solidify your C++ DSA fundamentals:
+If this vault helped you crack an interview, ace a contest, or solidify your C++ DSA fundamentals:
 
 1. **Star the repository** so more learners can discover it and you can keep it bookmarked!
-2. **Fork & Open a Pull Request** to add new problem walkthroughs, optimize implementations, or refine edge-case notes.
+2. **Fork & Open a Pull Request** to add runnable solutions, optimize implementations, or refine edge-case notes — see [`CONTRIBUTING.md`](./CONTRIBUTING.md) for guidelines.
 3. **Open an Issue** if you spot a bug, typo, or want a deep-dive added for a specific pattern (e.g., Heavy-Light Decomposition, Aho-Corasick, Digit DP).
 
 <div align="center">
