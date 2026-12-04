@@ -100,6 +100,17 @@ Browse both the single-page reference below and standalone, CI-verified runnable
 | *"Count ways / Optimal choice over overlapping subproblems"* | **Dynamic Programming** (1D/2D/Knapsack/Bitmask) | [Module 9](#module-9-dynamic-programming-dp-patterns) | Problem-dependent |
 | *"All combinations / Permutations / Valid board placements"* | **Backtracking** | [Module 4.1](#41-backtracking-state-space-modeling) | Exponential |
 
+### Memory Limits & Recursion Depth Cheatsheet
+
+Avoid **MLE (Memory Limit Exceeded)** and **Stack Overflow** on $10^5$-node trees/graphs and large 2D DP tables:
+
+| Budget / Limit | Exact Capacity / Calculation | Safe Limit & Actionable Rule |
+| :--- | :--- | :--- |
+| **256 MB Heap/Global Budget** | $256 \times 1024^2 \approx 2.68 \times 10^8$ bytes | Max **$\approx 6.4 \times 10^7$ `int`s** (4 B) or **$\approx 3.2 \times 10^7$ `long long`s** (8 B) |
+| **2D DP `dp[5000][5000]`** | $2.5 \times 10^7 \times 4\text{ B} = 100\text{ MB}$ (`int`), **$200\text{ MB}$ (`long long`)** | Fits 256 MB, but `dp[10000][10000]` (`400–800 MB`) **MLEs** $\rightarrow$ use 1D rolling array ($O(N)$ space) |
+| **Segment Tree (`4 * N`)** | For $N = 2 \times 10^5$, `4 * N` `long long`s $= 6.4\text{ MB}$ | Safe in global/heap `vector`, **never** allocate `int seg[4 * 1000000]` on local stack |
+| **Call Stack Depth (~1–8 MB)** | ~32–64 B per stack frame $\implies$ **$\approx 10^4–10^5$ frames** | Skewed trees/graphs with $N \ge 10^5$ risk segfault on DFS $\rightarrow$ use **iterative `std::stack` / BFS** |
+
 ---
 
 ## Master Complexity Comparison Table
@@ -127,6 +138,7 @@ Browse both the single-page reference below and standalone, CI-verified runnable
 - [Repository Structure & Folder Index](#repository-structure--folder-index)
 - [Quick Navigation Roadmap](#quick-navigation-roadmap)
 - [Master Constraint-to-Complexity & Pattern Lookup Tables](#master-constraint-to-complexity--pattern-lookup-tables)
+  - [Memory Limits & Recursion Depth Cheatsheet](#memory-limits--recursion-depth-cheatsheet)
 - [Master Complexity Comparison Table](#master-complexity-comparison-table)
 - [Module 1: Modern C++17/20 Essentials, STL & Bit Manipulation](#module-1-modern-c1720-essentials-stl--bit-manipulation)
 - [Module 2: Arrays, Prefix Sums, Sliding Window & String Matching](#module-2-arrays-prefix-sums-sliding-window--string-matching)
