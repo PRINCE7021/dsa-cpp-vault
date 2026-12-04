@@ -1,0 +1,27 @@
+name: C++ Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile and run all C++20 implementations
+        run: |
+          set -e
+          for file in $(find . -name '*.cpp' | sort); do
+            echo "=== Compiling $file ==="
+            g++ -std=c++20 -O2 -Wall -Wextra -Werror "$file" -o /tmp/dsa_runner
+            if [ "$file" = "./templates/cp_template.cpp" ]; then
+              printf "3\n10 20 30\n" | /tmp/dsa_runner
+            else
+              /tmp/dsa_runner
+            fi
+          done

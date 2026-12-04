@@ -4,6 +4,7 @@
 
 **Complete C++17/20 & DSA Reference Guide — From Fundamentals to Competitive Programming & Technical Interviews**
 
+[![C++ Build](https://img.shields.io/github/actions/workflow/status/PRINCE7021/dsa-cpp-vault/cpp-build.yml?branch=main&style=for-the-badge&label=C%2B%2B%20Build)](https://github.com/PRINCE7021/dsa-cpp-vault/actions/workflows/cpp-build.yml)
 [![C++17/20](https://img.shields.io/badge/C%2B%2B-17%20%2F%2020-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](https://en.cppreference.com/w/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](./LICENSE)
 [![Modules](https://img.shields.io/badge/Modules-10%20Comprehensive-success?style=for-the-badge)](#table-of-contents)
@@ -23,13 +24,33 @@ Clone the vault and compile any `.cpp` solution or the starter template locally 
 ```bash
 git clone https://github.com/PRINCE7021/dsa-cpp-vault.git
 cd dsa-cpp-vault
-g++ -std=c++20 -O2 -Wall -Wextra arrays/sliding_window.cpp -o main && ./main
+g++ -std=c++20 -O2 -Wall -Wextra 02-arrays-and-strings/sliding_window.cpp -o main && ./main
 ```
 
 - **30-Day Interview Sprint:** Focus on **Modules 1, 3, 5, 6, and 9**, then solve problems `#1–#4` of each pattern in the **[100-Problem Mastery Roadmap](./ROADMAP.md)**.
 - **60-Day Full Mastery / CP Prep:** Complete all **10 Modules**, use [`templates/cp_template.cpp`](./templates/cp_template.cpp) for timed contests, and check off all 100 problems in [`ROADMAP.md`](./ROADMAP.md).
-- **Vault Layout:** Runnable practice files in [`arrays/`](./arrays), [`searching/`](./searching), and [`trees-and-graphs/`](./trees-and-graphs) · CP starter in [`templates/cp_template.cpp`](./templates/cp_template.cpp) · Contribution guide in [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 - **Portability Note:** Examples use standard C++17/20 headers (`<iostream>`, `<vector>`, `<algorithm>`, etc.) so every snippet compiles cleanly across **GCC, Clang (macOS), and MSVC**.
+
+---
+
+## Repository Structure & Folder Index
+
+Browse both the single-page reference below and standalone, CI-verified runnable C++20 files (`int main()` + assertions) by module:
+
+| Folder / File | Module Coverage | Runnable C++20 Implementations |
+| :--- | :--- | :--- |
+| [`01-cpp-stl/`](./01-cpp-stl) | Modules 1–2 | `stl_and_comparators.cpp`, `bit_manipulation.cpp` |
+| [`02-arrays-and-strings/`](./02-arrays-and-strings) | Module 3 | `sliding_window.cpp`, `two_pointers.cpp`, `kadane_and_prefix_sums.cpp`, `string_matching.cpp` |
+| [`03-searching-and-sorting/`](./03-searching-and-sorting) | Module 3 | `binary_search.cpp`, `binary_search_on_answer.cpp`, `sorting_algorithms.cpp` |
+| [`04-recursion-and-backtracking/`](./04-recursion-and-backtracking) | Module 4 | `backtracking_patterns.cpp`, `number_theory.cpp` |
+| [`05-linked-lists-stacks-queues/`](./05-linked-lists-stacks-queues) | Module 5 | `linked_list_and_lru.cpp`, `monotonic_stack_queue.cpp` |
+| [`06-trees-and-heaps/`](./06-trees-and-heaps) | Module 6 | `tree_traversals_and_lca.cpp`, `heaps_and_k_way_merge.cpp` |
+| [`07-advanced-data-structures/`](./07-advanced-data-structures) | Module 7 | `trie_and_bitwise_trie.cpp`, `dsu.cpp`, `segment_and_fenwick_tree.cpp` |
+| [`08-graphs/`](./08-graphs) | Module 8 | `bfs_dfs.cpp`, `topo_sort_and_bipartite.cpp`, `shortest_paths.cpp`, `mst_and_tarjan.cpp` |
+| [`09-dynamic-programming/`](./09-dynamic-programming) | Module 9 | `dp_1d_and_knapsack.cpp`, `lcs_lis_grid.cpp`, `advanced_dp.cpp` |
+| [`templates/`](./templates) | CP Starter | [`cp_template.cpp`](./templates/cp_template.cpp) (fast I/O, aliases, `CustomHash`, debug macros) |
+| [`ROADMAP.md`](./ROADMAP.md) | 100 Problems | Curated 10-pattern checklist (Easy $\rightarrow$ Medium $\rightarrow$ Hard) |
+| [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Guidelines | Local build standards & Pull Request workflow |
 
 ---
 
@@ -83,6 +104,7 @@ Use input size `N` (assuming ~$10^8$ operations/sec) to eliminate suboptimal app
 ## Table of Contents
 
 - [1-Minute Quick Start](#1-minute-quick-start)
+- [Repository Structure & Folder Index](#repository-structure--folder-index)
 - [Quick Navigation Roadmap](#quick-navigation-roadmap)
 - [Master Big-O & Constraint-to-Algorithm Lookup Table](#master-big-o--constraint-to-algorithm-lookup-table)
 - [Master Complexity Comparison Table](#master-complexity-comparison-table)
