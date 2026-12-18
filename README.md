@@ -27,6 +27,7 @@ cd dsa-cpp-vault
 g++ -std=c++20 -O2 -Wall -Wextra 02-arrays-and-strings/sliding_window.cpp -o main && ./main
 ```
 
+- **1-Week Crunch / Target Company:** Jump straight to **[Company-Wise LeetCode Mastery Sheet](./COMPANY_PREP.md)** for the **Top 25 Must-Do Questions** and Google, Amazon, Microsoft, Meta, Uber, Atlassian & Adobe breakdowns.
 - **30-Day Interview Sprint:** Master **Modules 1, 2, 3, 5, 6, and 9**, then solve problems `#1–#4` of each pattern in the **[100-Problem Mastery Roadmap](./ROADMAP.md)**.
 - **60-Day Full Mastery / CP Prep:** Complete all **9 Modules**, use [`templates/cp_template.cpp`](./templates/cp_template.cpp) for timed contests, and check off all 100 problems in [`ROADMAP.md`](./ROADMAP.md).
 - **Portability Note:** Every code snippet uses explicit standard C++17/20 headers (`<iostream>`, `<vector>`, `<algorithm>`, etc.) so files compile cleanly on **GCC, Clang (macOS), and MSVC** without relying on non-standard `<bits/stdc++.h>`.
@@ -49,7 +50,8 @@ Browse both the single-page reference below and standalone, CI-verified runnable
 | [`08-graphs/`](./08-graphs) | Module 8 | `bfs_dfs.cpp`, `topo_sort_and_bipartite.cpp`, `shortest_paths.cpp`, `mst_and_tarjan.cpp` |
 | [`09-dynamic-programming/`](./09-dynamic-programming) | Module 9 | `dp_1d_and_knapsack.cpp`, `lcs_lis_grid.cpp`, `advanced_dp.cpp` |
 | [`templates/`](./templates) | CP Starter | [`cp_template.cpp`](./templates/cp_template.cpp) (fast I/O, aliases, `CustomHash`, `-DLOCAL` debug macros) |
-| [`ROADMAP.md`](./ROADMAP.md) | 100 Problems | Curated 10-pattern checklist (Easy $\rightarrow$ Medium $\rightarrow$ Hard) |
+| [`COMPANY_PREP.md`](./COMPANY_PREP.md) | Company Prep | Top 25 Must-Do + Google, Amazon, Microsoft, Meta, Uber, Atlassian & Adobe sheets |
+| [`ROADMAP.md`](./ROADMAP.md) | 100 Problems | Curated 10-pattern checklist with company tags & one-line hints (Easy $\rightarrow$ Hard) |
 | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Guidelines | Local `-std=c++20 -O2 -Wall -Wextra` standards & PR workflow |
 
 ---
@@ -136,6 +138,7 @@ Avoid **MLE (Memory Limit Exceeded)** and **Stack Overflow** on $10^5$-node tree
 
 - [1-Minute Quick Start](#1-minute-quick-start)
 - [Repository Structure & Folder Index](#repository-structure--folder-index)
+- [Company-Wise LeetCode Mastery Sheet (`COMPANY_PREP.md`)](./COMPANY_PREP.md) · [100-Problem Roadmap (`ROADMAP.md`)](./ROADMAP.md)
 - [Quick Navigation Roadmap](#quick-navigation-roadmap)
 - [Master Constraint-to-Complexity & Pattern Lookup Tables](#master-constraint-to-complexity--pattern-lookup-tables)
   - [Memory Limits & Recursion Depth Cheatsheet](#memory-limits--recursion-depth-cheatsheet)
@@ -156,6 +159,9 @@ Avoid **MLE (Memory Limit Exceeded)** and **Stack Overflow** on $10^5$-node tree
 ## Module 1: Modern C++17/20 Essentials, STL & Bit Manipulation
 
 > **Runnable Code:** [`01-cpp-stl-and-bits/`](./01-cpp-stl-and-bits) (`stl_and_comparators.cpp`, `stl_benchmarks_and_memory.cpp`, `bit_manipulation.cpp`)
+
+> **Plain-English Intuition (Why This Works?):**
+> Choosing a C++ container is like organizing your desk: `vector` and `unordered_map` give instant numbered/labeled drawers (`O(1)` lookup), while `set` and `map` act like a self-alphabetizing filing cabinet (`O(log N)`). Bit manipulation flips individual light switches in a single CPU heartbeat instead of looping over arrays.
 
 Mastering C++ internals prevents subtle TLEs (Time Limit Exceeded), MLEs (Memory Limit Exceeded), and Undefined Behavior (UB) in interviews and contests.
 
@@ -440,11 +446,24 @@ std::vector<std::vector<int>> generateSubsets(const std::vector<int>& nums) {
 > - **XOR Self-Swap Aliasing Bug:** `a ^= b; b ^= a; a ^= b;` zeros out the variable if `&a == &b` (common when swapping `arr[i]` and `arr[j]` with `i == j`).
 > - **Iterator Invalidation:** Erasing from a `std::vector` or `std::set` inside `for (auto x : c)` causes UB. Use `it = c.erase(it);` in a `while` loop.
 
+<details>
+<summary><strong>Top Interview Variations (Module 1: STL, Comparators & Bitmasks)</strong></summary>
+
+1. **Single Number II / III (LeetCode 137 / 260):** Generalize `x ^ x = 0` by counting bits mod 3 or splitting elements by the lowest differing set bit `diff & -diff`.
+2. **Custom Multi-Key Sorting (Rank Teams by Votes / Largest Number):** Combine custom comparator lambdas with strict weak ordering (`a + b > b + a` for string concatenation).
+3. **Time Based Key-Value Store / Stock Price Fluctuation:** Pair `unordered_map` with sorted `vector` + `upper_bound` or `multiset` for `O(log N)` historical/extrema queries.
+4. **Subset Bitmask Enumeration with Duplicate Pruning:** Sort first or deduplicate generated masks when elements repeat.
+
+</details>
+
 ---
 
 ## Module 2: Arrays, Prefix Sums, Sliding Window & String Matching
 
 > **Runnable Code:** [`02-arrays-and-strings/`](./02-arrays-and-strings) (`sliding_window.cpp`, `two_pointers.cpp`, `kadane_and_prefix_sums.cpp`, `string_matching.cpp`)
+
+> **Plain-English Intuition (Why This Works?):**
+> Prefix sums work like a car odometer: instead of re-driving a trip to measure distance between two cities, you just subtract `odometer[end] - odometer[start]`. A sliding window is a moving train window—as you roll one seat forward, you only add the new scenery entering the front and drop what just left the back.
 
 ### 2.1 Prefix Sums (1D/2D & Difference Array), Kadane's, Dutch National Flag & Boyer-Moore
 
@@ -700,11 +719,24 @@ std::vector<int> zAlgorithmSearch(const std::string& text, const std::string& pa
 > - **Rabin-Karp Negative Rolling Hash:** Subtracting the outgoing character hash in C++ can go negative; always add `+ MOD` before `% MOD`.
 > - **Delimiter Collision in Z-Algorithm:** Never use `'#'` or `'$'` as a separator if the input text may contain punctuation; use `'\x01'` or check character set bounds.
 
+<details>
+<summary><strong>Top Interview Variations (Module 2: Arrays, Windows & Strings)</strong></summary>
+
+1. **Maximum Sum Circular Subarray (LeetCode 918):** Answer is `max(maxKadane, totalSum - minKadane)` (handle the all-negative edge case where `totalSum == minKadane`!).
+2. **Maximum Product Subarray (LeetCode 152):** Track both `curMax` and `curMin` at every step because multiplying by a negative number flips min into max.
+3. **Subarray Sum Equals K (LeetCode 560) / Contiguous Array (LeetCode 525):** Pair running prefix sums with an `unordered_map` counting earlier prefix states (`pref - k`).
+4. **Minimum Window Substring (LeetCode 76) / Permutation in String (LeetCode 567):** Track a `formed == required` counter so shrinking the left edge runs in `O(1)` per move.
+
+</details>
+
 ---
 
 ## Module 3: Binary Search & Sorting Algorithms
 
 > **Runnable Code:** [`03-searching-and-sorting/`](./03-searching-and-sorting) (`binary_search.cpp`, `binary_search_on_answer.cpp`, `sorting_algorithms.cpp`)
+
+> **Plain-English Intuition (Why This Works?):**
+> Binary Search works like looking up a name in a phonebook: opening to the middle immediately eliminates half the remaining pages in one glance. **Binary Search on Answer** flips the question—instead of searching an array, you guess a candidate answer (like truck capacity) and check if it works, cutting the search range in half each step.
 
 ### 3.1 Standard Binary Search, Lower/Upper Bound & Binary Search on Answer
 
@@ -852,11 +884,24 @@ void radixSort(std::vector<int>& a) {
 > - **`hi = n` vs `hi = n - 1`:** Use half-open `[0, n)` for `lowerBound` so "not found / insert at end" cleanly returns `n`.
 > - **QuickSort Worst-Case:** Fixed last-element pivot hits $O(N^2)$ on already-sorted or all-equal arrays—always randomize the pivot or use `std::sort`.
 
+<details>
+<summary><strong>Top Interview Variations (Module 3: Binary Search & Sorting)</strong></summary>
+
+1. **Search in Rotated Sorted Array I & II (LeetCode 33 / 81):** One half `[lo..mid]` or `[mid..hi]` is always sorted—check if `target` lies inside it (shrink `lo++/hi--` on duplicates).
+2. **Koko Eating Bananas / Split Array Largest Sum / Magnetic Force Between Two Balls:** Classic "Minimize the Maximum" or "Maximize the Minimum" Binary Search on Answer.
+3. **Count Inversions / Reverse Pairs (Merge Sort):** Count `mid - i + 1` cross-inversions during the merge step in `O(N log N)`.
+4. **Kth Largest Element via Quickselect:** Recurse into only the partition side containing index `n - k` for `O(N)` average time.
+
+</details>
+
 ---
 
 ## Module 4: Recursion, Backtracking & Number Theory
 
 > **Runnable Code:** [`04-recursion-backtracking-math/`](./04-recursion-backtracking-math) (`backtracking_patterns.cpp`, `number_theory.cpp`)
+
+> **Plain-English Intuition (Why This Works?):**
+> Backtracking explores a maze by dropping a breadcrumb at every fork, walking down one hallway, and picking the breadcrumb back up ("unchoosing") as soon as you hit a dead end. Modular arithmetic wraps numbers around a clock face (`mod M`) so huge powers compute cleanly without ever overflowing 64-bit integers.
 
 ### 4.1 Backtracking State-Space Modeling
 
@@ -1042,11 +1087,24 @@ long long modInverseGeneral(long long a, long long mod) {
 > - **LCM Overflow:** Writing `(a * b) / gcd(a, b)` overflows `long long` even when the final LCM fits! Always divide first: `(a / gcd(a, b)) * b`.
 > - **Duplicate Subsets/Permutations:** When inputs have duplicates, sort first and skip `if (i > idx && cand[i] == cand[i - 1]) continue;`—never forget to `pop_back()` on every exit path.
 
+<details>
+<summary><strong>Top Interview Variations (Module 4: Backtracking & Math)</strong></summary>
+
+1. **Subsets II / Permutations II / Combination Sum II (LeetCode 90 / 47 / 40):** Sort input and skip consecutive identical choices at the same recursion depth.
+2. **Word Search I & II (LeetCode 79 / 212):** Mark visited grid cells in-place (`'#'`) before recursing and restore on backtrack (prune with a Trie for multiple words).
+3. **Palindrome Partitioning (LeetCode 131):** Precompute a 2D palindrome DP table so backtracking splits validate substrings in `O(1)`.
+4. **nCr mod P (Combinatorics for Contests):** Precompute `fact[i]` and `invFact[i]` using Binary Exponentiation (`modInverse`) to answer combinations in `O(1)`.
+
+</details>
+
 ---
 
 ## Module 5: Linked Lists, Stacks, Queues & Expression Evaluators
 
 > **Runnable Code:** [`05-linked-lists-stacks-queues/`](./05-linked-lists-stacks-queues) (`linked_list_and_lru.cpp`, `monotonic_stack_queue.cpp`, `expression_evaluator.cpp`)
+
+> **Plain-English Intuition (Why This Works?):**
+> A **Monotonic Stack** acts like people standing in line where every taller newcomer blocks everyone shorter behind them from ever being seen—once someone is blocked, they can leave the line forever (`O(N)` total work). An **LRU Cache** keeps your most recently opened files at the front of a desk tray and tosses the dusty bottom file whenever the tray is full.
 
 ### 5.1 Singly, Doubly, Circular Linked Lists & Core Algorithms
 
@@ -1349,11 +1407,24 @@ long long evalInfixTwoStack(const std::string& expr) {
 > - **Merge Sort Midpoint on Linked List:** Initialize `fast = head->next` (not `head`), otherwise a 2-node list never splits and causes infinite recursion!
 > - **Histogram Stack Flush:** Always append a sentinel height `0` at index `i == n` to flush remaining bars from the monotonic stack.
 
+<details>
+<summary><strong>Top Interview Variations (Module 5: Lists, Monotonic Structures & Design)</strong></summary>
+
+1. **Reverse Nodes in k-Group (LeetCode 25):** Check if `k` nodes remain before reversing each group, then reconnect the previous group's tail to the new head.
+2. **Copy List with Random Pointer (LeetCode 138):** Interleave cloned nodes (`A -> A' -> B -> B'`) to assign `random` pointers in `O(1)` extra space before unweaving.
+3. **Maximal Rectangle in Binary Matrix (LeetCode 85):** Collapse each row into a histogram of consecutive `1` heights and run `largestRectangleArea` per row (`O(R * C)`).
+4. **Basic Calculator I & II / Shortest Subarray with Sum >= K:** Combine prefix sums with a monotonic increasing deque (`LeetCode 862`) to handle negative numbers.
+
+</details>
+
 ---
 
 ## Module 6: Trees, Binary Search Trees & Heaps
 
 > **Runnable Code:** [`06-trees-and-heaps/`](./06-trees-and-heaps) (`tree_traversals_and_lca.cpp`, `heaps_and_k_way_merge.cpp`)
+
+> **Plain-English Intuition (Why This Works?):**
+> **Morris Traversal** walks a tree with zero extra memory by temporarily taping a return arrow from a subtree's rightmost leaf back up to the root, then removing the tape once you return. A **Binary Heap** behaves like an emergency-room triage board: you don't need every patient sorted—only the most urgent case sitting at the very top in `O(1)`.
 
 ### 6.1 Binary Tree Traversals (Recursive, Iterative & Morris $O(1)$ Space)
 
@@ -1715,11 +1786,24 @@ ListNodeHeap* mergeKLists(const std::vector<ListNodeHeap*>& lists) {
 > - **Morris Traversal Thread Leak:** Failing to reset `pred->right = nullptr` mutates the tree into a graph with cycles!
 > - **Top-K Heap Choice:** Use a **min-heap** of size $K$ for the $K$ **largest** elements (and a max-heap of size $K$ for the $K$ **smallest**), avoiding $O(N \log N)$ full sorting.
 
+<details>
+<summary><strong>Top Interview Variations (Module 6: Trees, BSTs & Heaps)</strong></summary>
+
+1. **Binary Tree Maximum Path Sum (LeetCode 124):** Like Diameter, update global `best` with `node->val + leftGain + rightGain`, but return only one positive branch upward (`max(0, gain)`).
+2. **Recover Binary Search Tree (LeetCode 99):** Run inorder traversal (or Morris for `O(1)` space) to find the two swapped nodes where `prev->val > cur->val`.
+3. **Find Median from Data Stream (LeetCode 295):** Balance a max-heap (lower half) and min-heap (upper half) within 1 element in `O(log N)` per insert.
+4. **Smallest Range Covering Elements from K Lists (LeetCode 632):** Extend Merge K Sorted Lists by tracking the current heap maximum alongside the popped minimum.
+
+</details>
+
 ---
 
 ## Module 7: Advanced Data Structures
 
 > **Runnable Code:** [`07-advanced-data-structures/`](./07-advanced-data-structures) (`trie_and_bitwise_trie.cpp`, `dsu.cpp`, `segment_and_fenwick_tree.cpp`)
+
+> **Plain-English Intuition (Why This Works?):**
+> A **Trie** merges shared word prefixes into one hallway so `"apple"` and `"app"` never repeat letters; **DSU** merges friend circles at a party by making one friend the group spokesperson (with Path Compression making everyone point straight to the leader); and a **Segment Tree** works like a sports bracket summarizing range scores at every level.
 
 ### 7.1 Trie (Prefix Tree) & Bitwise Trie (Maximum XOR)
 
@@ -1966,11 +2050,24 @@ public:
 > - **Lazy Propagation `push()` Order:** Always `push(node, l, r)` **before** recursing into `2 * node` or `2 * node + 1` in both `update()` and `query()`.
 > - **Bitwise Trie Sign Bit:** Standard `b = 30` down to `0` assumes non-negative 32-bit `int`s.
 
+<details>
+<summary><strong>Top Interview Variations (Module 7: Tries, DSU & Range Trees)</strong></summary>
+
+1. **Accounts Merge (LeetCode 721) / Number of Islands II (Dynamic DSU):** Map emails or active cells to IDs and unite adjacent components incrementally in `O(α(N))`.
+2. **Maximum XOR With an Element From Array (LeetCode 1707):** Sort queries and array elements offline, inserting numbers `<= limit` into a Bitwise Trie on the fly.
+3. **Count of Smaller Numbers After Self (LeetCode 315):** Coordinate-compress values and sweep right-to-left using a Fenwick Tree prefix query.
+4. **Search Suggestions System (LeetCode 1268):** Store top-3 lexicographical indices at each Trie node for `O(1)` autocomplete suggestions per keystroke.
+
+</details>
+
 ---
 
 ## Module 8: Graphs (Basic to Advanced)
 
 > **Runnable Code:** [`08-graphs/`](./08-graphs) (`bfs_dfs.cpp`, `topo_sort_and_bipartite.cpp`, `shortest_paths.cpp`, `mst_and_tarjan.cpp`)
+
+> **Plain-English Intuition (Why This Works?):**
+> **BFS / Dijkstra** spreads outward like a water ripple—reaching the closest unvisited stones before touching distant ones. **Topological Sort** works like getting dressed in the morning: you only put on your shoes after your socks are already on (`indegree == 0`).
 
 ### 8.1 Representations, BFS, DFS, Connected Components & Bipartite Check
 
@@ -2353,11 +2450,24 @@ void findBridgesAndArticulation(
 > - **Directed vs. Undirected Cycle Check:** In directed graphs, reaching a previously finished node (`state[v] == 2`) is a cross/forward edge—**not** a cycle. Only `state[v] == 1` (active recursion stack) is a cycle.
 > - **Tarjan Bridges vs. Articulation Points:** Bridges check strict `low[v] > tin[u]`; articulation points check `low[v] >= tin[u]` for non-root nodes and `children > 1` for the DFS root.
 
+<details>
+<summary><strong>Top Interview Variations (Module 8: Graphs & Shortest Paths)</strong></summary>
+
+1. **Rotting Oranges / 01 Matrix (Multi-Source BFS):** Seed all sources into the queue simultaneously at distance `0` instead of launching separate BFS calls from each cell.
+2. **Alien Dictionary (LeetCode 269):** Compare adjacent words to build directed character precedence edges, then run Kahn's Topological Sort (checking for prefix conflicts like `"abc"` before `"ab"`).
+3. **Cheapest Flights Within K Stops (LeetCode 787):** Run `K + 1` Bellman-Ford passes using a snapshot `prevDist` array so edges within the same round don't chain multiple hops.
+4. **Min Cost to Connect All Points (LeetCode 1584) / Swim in Rising Water (LeetCode 778):** Model implicit complete/grid graphs with Prim's MST or min-max Dijkstra (`max(dist[u], grid[v])`).
+
+</details>
+
 ---
 
 ## Module 9: Dynamic Programming (DP) Patterns
 
 > **Runnable Code:** [`09-dynamic-programming/`](./09-dynamic-programming) (`dp_1d_and_knapsack.cpp`, `lcs_lis_grid.cpp`, `advanced_dp.cpp`)
+
+> **Plain-English Intuition (Why This Works?):**
+> Dynamic Programming is just smart note-taking: instead of re-solving the same smaller puzzle millions of times, you jot each solved answer onto a sticky note (memo/table). **Rolling-array space optimization** notices that when tomorrow's forecast only depends on today and yesterday, you can throw away last week's notes.
 
 ### 9.1 The 3-Stage DP Framework (Memoization $\rightarrow$ Tabulation $\rightarrow$ Space Optimization)
 
@@ -2566,7 +2676,17 @@ int tsp(const std::vector<std::vector<int>>& dist) {
 > - **LIS `lower_bound` vs. `upper_bound`:** `lower_bound` finds **strictly increasing** subsequences; switch to `upper_bound` for **non-decreasing** (`<=`).
 > - **`INT_MAX` Addition Overflow:** Using `INT_MAX` as `INF` in DP/Floyd-Warshall causes signed overflow on `INF + weight`. Use `1e9` (for `int`) or `4e18` (for `long long`).
 
-> Ready to practice? Track your progress across 100 curated problems in [`ROADMAP.md`](./ROADMAP.md) using [`templates/cp_template.cpp`](./templates/cp_template.cpp).
+<details>
+<summary><strong>Top Interview Variations (Module 9: Dynamic Programming)</strong></summary>
+
+1. **House Robber II (Circular Houses — LeetCode 213):** Run linear `houseRobber` twice—once on `[0..n-2]` and once on `[1..n-1]`—and take the maximum.
+2. **Target Sum (LeetCode 494) / Partition Equal Subset Sum (LeetCode 416):** Reduce `+/-` sign assignments to counting subsets with sum `(totalSum + target) / 2` (0/1 Knapsack).
+3. **Russian Doll Envelopes (LeetCode 354):** Sort widths ascending and **heights descending** on ties, then run `O(N log N)` LIS on heights!
+4. **Edit Distance (LeetCode 72) / Burst Balloons (LeetCode 312):** Classic 2D string DP (`insert`, `delete`, `replace`) and reverse Interval DP (picking the *last* balloon popped in `(l, r)`).
+
+</details>
+
+> Ready to practice? Follow company-specific targets in [`COMPANY_PREP.md`](./COMPANY_PREP.md) and track your 100-problem checklist in [`ROADMAP.md`](./ROADMAP.md) using [`templates/cp_template.cpp`](./templates/cp_template.cpp).
 
 ---
 
